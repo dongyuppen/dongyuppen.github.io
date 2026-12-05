@@ -4,6 +4,7 @@ date: 2026-12-06 00:29:00 +0900
 description: "윱놀이의 턴 제한 시간과 자동 진행을 Redis 색인과 잠금 안 재확인으로 구현해, 리더 선출 없이도 서버 여러 대가 같은 항목을 집어도 한 번만 처리되게 한 설계를 정리했습니다."
 categories: [기술 블로그, Redis]
 tags: [Redis, 타이머, 스케줄링, 분산시스템, WebSocket, Spring Boot]
+topic: 동시성·실시간
 hidden: true
 ---
 

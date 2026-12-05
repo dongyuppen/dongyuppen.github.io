@@ -4,6 +4,7 @@ date: 2026-12-06 00:28:00 +0900
 description: "윱놀이의 빠른 대전 매칭에서 MMR 허용 범위를 시간에 따라 넓히고, 짝 확정을 Redis 스크립트 하나로 처리해 서버 여러 대가 동시에 훑어도 중복 매칭이 없도록 한 설계를 정리했습니다."
 categories: [기술 블로그, Redis]
 tags: [Redis, Lua, 매칭, MMR, 동시성, Spring Boot]
+topic: 동시성·실시간
 hidden: true
 ---
 

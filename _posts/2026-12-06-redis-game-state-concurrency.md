@@ -4,6 +4,7 @@ date: 2026-12-06 00:10:00 +0900
 description: "윱놀이의 진행 중 게임 상태를 Redis에 두면서, SET NX 잠금에 Lua 스크립트와 상태 번호(seq) 대조를 더해 중복 요청을 막은 과정을 정리했습니다."
 categories: [기술 블로그, Redis]
 tags: [Redis, 동시성, Lua, Spring Boot, Testcontainers]
+topic: 동시성·실시간
 hidden: true
 ---
 

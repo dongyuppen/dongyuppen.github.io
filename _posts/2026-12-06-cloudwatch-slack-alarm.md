@@ -4,6 +4,7 @@ date: 2026-12-06 00:18:00 +0900
 description: "배포 중 디스크가 가득 차는 장애를 계기로 CloudWatch 알람 6종과 SNS·AWS Chatbot 기반 Slack 알림을 구축하고, 운영 서버를 감시하던 기존 알람을 발견해 분리한 과정입니다."
 categories: [기술 블로그, AWS·모니터링]
 tags: [AWS, CloudWatch, SNS, Chatbot, Slack, 모니터링]
+topic: 인프라·배포·운영
 hidden: true
 ---
 

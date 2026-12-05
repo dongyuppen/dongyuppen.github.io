@@ -4,6 +4,7 @@ date: 2026-12-06 00:21:00 +0900
 description: "S3 정적 액세스 키를 EC2 IAM Role로 전환하며, 응답 URL의 서명 자격증명이 AKIA에서 ASIA와 보안 토큰으로 바뀐 것을 확인한 과정과 버킷 전환 사전 검증 방법을 정리했습니다."
 categories: [기술 블로그, AWS·보안]
 tags: [AWS, IAM, S3, Presigned URL, 보안, EC2]
+topic: 인프라·배포·운영
 hidden: true
 ---
 

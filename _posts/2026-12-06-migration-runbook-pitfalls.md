@@ -4,6 +4,7 @@ date: 2026-12-06 00:16:00 +0900
 description: "운영 DB 이관 리허설과 실행 중 백업 명령의 일관성 문제, RDS GTID 권한 오류, 비밀번호 노출을 발견하고 런북에 반영한 기록입니다."
 categories: [기술 블로그, DB·마이그레이션]
 tags: [MySQL, mysqldump, RDS, GTID, 런북, 마이그레이션]
+topic: 데이터·DB
 hidden: true
 ---
 

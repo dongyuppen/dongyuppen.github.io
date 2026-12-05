@@ -4,6 +4,7 @@ date: 2026-12-06 00:12:00 +0900
 description: "다국어 응답에 캐시를 걸면서 Vary: Accept-Language를 빠뜨려 생긴 버그의 원인과 해결, 그리고 응답 본문만 검증했던 실수를 정리했습니다."
 categories: [기술 블로그, HTTP·캐시]
 tags: [HTTP, 캐시, Vary, Accept-Language, Spring Boot, i18n]
+topic: API·설계·성능
 hidden: true
 ---
 
