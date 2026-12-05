@@ -4,6 +4,7 @@ date: 2026-12-06 00:17:00 +0900
 description: "인증 메일이 나가지 않는데 예외가 로그에 남지 않던 장애에서, 추측으로 고치지 않고 관찰 가능성부터 확보해 SES Configuration Set의 IAM 권한 누락을 찾은 과정입니다."
 categories: [기술 블로그, 운영·장애대응]
 tags: [AWS SES, IAM, 로깅, 장애대응, 관찰가능성]
+topic: 인프라·배포·운영
 hidden: true
 ---
 

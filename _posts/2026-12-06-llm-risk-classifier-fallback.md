@@ -4,6 +4,7 @@ date: 2026-12-06 00:24:00 +0900
 description: "마음 돌봄 서비스 털 한 올에서 키워드와 LLM 판정을 함께 쓰고, LLM이 실패해도 예외를 던지지 않으며 등급 하한을 CAUTION으로 고정한 설계와 공급자 추상화를 정리했습니다."
 categories: [기술 블로그, LLM·안정성]
 tags: [LLM, 폴백, 안전설계, Spring Boot, 인터페이스 추상화, 해커톤]
+topic: LLM·안정성
 hidden: true
 ---
 

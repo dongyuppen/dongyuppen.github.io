@@ -4,6 +4,7 @@ date: 2026-12-06 00:33:00 +0900
 description: "시장통 챗봇의 설명 컬럼 LIKE 검색을 음식 카테고리·분위기 태그의 정규화 테이블과 매핑 테이블로 바꿔, 문자열 검색을 인덱스 조회로 바꾼 설계입니다."
 categories: [기술 블로그, DB·검색]
 tags: [MySQL, 인덱스, 정규화, 검색, Spring Boot, 해커톤]
+topic: 데이터·DB
 hidden: true
 ---
 

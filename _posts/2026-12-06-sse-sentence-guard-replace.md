@@ -4,6 +4,7 @@ date: 2026-12-06 00:25:00 +0900
 description: "LLM 응답을 SSE로 흘려보내면서 문장 단위로 금지 패턴을 검사하고, 이미 나간 문장 뒤에서 걸리면 말풍선 전체를 교체하는 replace 이벤트를 프로토콜에 넣은 설계를 정리했습니다."
 categories: [기술 블로그, LLM·안정성]
 tags: [SSE, 스트리밍, LLM, 안전가드, Spring Boot, fetch]
+topic: LLM·안정성
 hidden: true
 ---
 
