@@ -1,6 +1,6 @@
 ---
 title: "암호화를 빠뜨릴 수 없게 만들기: @Convert 컨버터로 대화 본문 보호하기"
-date: 2026-12-06 13:20:00 +0900
+date: 2026-12-06 00:26:00 +0900
 description: "마음 돌봄 대화를 AES-256-GCM으로 암호화하되 JPA @Convert로 적용해 새 필드에서 빠뜨리기 어렵게 만들고, 본문을 로그에도 남기지 않으며 키 분실 위험을 문서화한 설계입니다."
 categories: [기술 블로그, 보안·운영]
 tags: [AES-GCM, JPA, "@Convert", 암호화, 개인정보, Spring Boot]

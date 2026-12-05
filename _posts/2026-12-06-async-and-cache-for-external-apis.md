@@ -1,6 +1,6 @@
 ---
 title: "외부 API 두 개를 순서대로 부르던 챗봇: 비동기와 캐시로 응답 지연 줄이기"
-date: 2026-12-06 15:10:00 +0900
+date: 2026-12-06 00:34:00 +0900
 description: "을지피티에서 gemini API와 학사정보시스템(EIS)을 동기 순차 호출하던 구조를 @Async·CompletableFuture와 Spring Cache로 바꿔 빈출 질문 응답을 500ms 이내로 줄인 과정입니다."
 categories: [기술 블로그, 성능]
 tags: [Spring Boot, "@Async", CompletableFuture, Spring Cache, 외부 API, 성능개선]

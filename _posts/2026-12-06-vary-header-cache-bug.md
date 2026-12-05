@@ -1,6 +1,6 @@
 ---
 title: "언어를 바꿨는데 공항 이름이 그대로였다: 30일 캐시와 Vary 헤더"
-date: 2026-12-06 10:20:00 +0900
+date: 2026-12-06 00:12:00 +0900
 description: "다국어 응답에 캐시를 걸면서 Vary: Accept-Language를 빠뜨려 생긴 버그의 원인과 해결, 그리고 응답 본문만 검증했던 실수를 정리했습니다."
 categories: [기술 블로그, HTTP·캐시]
 tags: [HTTP, 캐시, Vary, Accept-Language, Spring Boot, i18n]

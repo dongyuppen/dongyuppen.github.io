@@ -1,6 +1,6 @@
 ---
 title: "증명서를 서버 밖에서 다루는 설계: Presigned PUT, 열람 기록, 자동 파기"
-date: 2026-12-06 14:40:00 +0900
+date: 2026-12-06 00:32:00 +0900
 description: "윱놀이 학적 인증에서 증명서를 S3 Presigned PUT으로 직접 올리게 하고, 관리자 열람 링크·열람 기록·감사 로그·자동 파기·TOTP로 개인정보 노출을 줄인 설계를 정리했습니다."
 categories: [기술 블로그, 보안·운영]
 tags: [S3, Presigned URL, 개인정보, 감사로그, TOTP, Spring Boot]
