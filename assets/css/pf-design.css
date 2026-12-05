@@ -625,3 +625,34 @@ footer {
     padding: 1.2rem 1.25rem !important;
   }
 }
+
+/* ---- Tech Blog 탭 ---- */
+.pf-tab-lead {
+  margin: 0 0 1.6rem;
+  padding: 1.1rem 1.3rem;
+  border-radius: 16px;
+  background: var(--tag-hover);
+  border: 1px solid var(--tag-border);
+  line-height: 1.75;
+}
+.content .card-wrapper .post-preview,
+.content a.post-preview {
+  border-bottom: 0 !important;
+  text-decoration: none !important;
+  color: inherit;
+}
+#tech-post-list .card-wrapper {
+  margin-bottom: 1.1rem;
+}
+#tech-post-list .card-title {
+  font-weight: 800;
+  font-size: 1.22rem;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+  color: var(--heading-color);
+}
+#tech-post-list .card-text p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.7;
+}
