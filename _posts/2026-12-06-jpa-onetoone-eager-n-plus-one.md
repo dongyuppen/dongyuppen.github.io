@@ -1,6 +1,6 @@
 ---
 title: "역방향 @OneToOne은 기본이 EAGER다: 친구 목록이 느렸던 2중 N+1"
-date: 2026-12-06 10:10:00 +0900
+date: 2026-12-06 00:11:00 +0900
 description: "크루윙의 친구 목록 API가 특정 계정에서만 느렸던 원인을 추적해, 쿼리를 1회로 줄이면서 응답 형식은 바꾸지 않은 과정을 정리했습니다."
 categories: [기술 블로그, JPA]
 tags: [JPA, Hibernate, N+1, Spring Data JPA, MySQL, 성능개선]

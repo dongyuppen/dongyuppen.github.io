@@ -1,6 +1,6 @@
 ---
 title: "인증번호가 항상 틀렸다: ALB 뒤 서버마다 Redis가 따로 있었다"
-date: 2026-12-06 11:10:00 +0900
+date: 2026-12-06 00:14:00 +0900
 description: "서버를 2대로 늘린 뒤 이메일 인증번호 검증이 실패하던 원인이 서버마다 독립된 Redis 컨테이너였음을 찾고, 스티키 세션 대신 공유 ElastiCache로 전환한 과정입니다."
 categories: [기술 블로그, Redis]
 tags: [Redis, ElastiCache, ALB, 로드밸런싱, 상태관리, AWS]
