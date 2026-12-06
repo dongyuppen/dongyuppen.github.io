@@ -16,6 +16,7 @@ tags: [프로젝트관리, 기획, Spring Boot, MySQL, Next.js, 협업]
 - **팀 규모:** 24명 (기획 · 디자인 · 백엔드 · 프론트엔드)
 - **MVP 목표:** 2026-12-08
 - **제 역할:** 멋쟁이사자처럼 14기 대표로서 **프로젝트 총괄 · 기획 및 운영 문서 체계 수립**
+- **코드:** [서버](https://github.com/EuljiBridge/eulji-bridge-server) · [웹](https://github.com/EuljiBridge/eulji-bridge-web) · [앱](https://github.com/EuljiBridge/eulji-bridge-app) 저장소가 공개되어 있으며, 아직 초기 단계(뼈대와 문서 위주)입니다.
 
 ## 📌 담당 업무 — 24명이 같은 그림을 보게 만들기
 
