@@ -1,117 +1,262 @@
 /* ==========================================================================
-   Portfolio redesign (2026-12) — Chirpy 위에 얹는 커스텀 디자인
-   색: indigo → cyan 그라데이션 포인트, 라이트/다크 모두 지원
+   Portfolio design (2026-12) — Chirpy 위에 얹는 커스텀 디자인
+   파스텔 3색(하늘 세이지·라벤더 민트·살구 로즈) + 화이트·그레이, 각각 라이트/다크.
+   색은 아래 팔레트의 --pf-* 값만 바꾼다. 선택 색은 pf-theme.js가
+   <html data-pf-color>에 넣고, 라이트/다크는 Chirpy가 data-bs-theme에 넣는다.
    ========================================================================== */
 
 :root {
-  --pf-accent: #5b6cff;
-  --pf-accent-2: #22d3ee;
-  --pf-accent-3: #a855f7;
-  --pf-grad: linear-gradient(120deg, #5b6cff 0%, #8b5cf6 55%, #22d3ee 120%);
   --pf-radius: 18px;
   --pf-font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
   --pf-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
   --bs-body-font-family: var(--pf-font);
+  /* 색상 선택 버튼에 칠하는 색 */
+  --pf-swatch-sky: #8cc9dd;
+  --pf-swatch-lavender: #b6a8f2;
+  --pf-swatch-apricot: #f6ab98;
+  --pf-swatch-white: #ffffff;
+  --pf-swatch-gray: #9aa1a9;
 }
 
-/* ---- 라이트 ---- */
-:root,
-:root[data-bs-theme="light"] {
-  --main-bg: #f4f6fb;
-  --card-bg: #ffffff;
-  --card-hover-bg: #ffffff;
-  --card-border-color: rgba(15, 23, 42, 0.07);
-  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px rgba(30, 41, 90, 0.07);
-  --main-border-color: rgba(15, 23, 42, 0.08);
-  --text-color: #2b3347;
-  --text-muted-color: #6b7488;
-  --heading-color: #0b1020;
-  --link-color: #4a56e0;
-  --link-underline-color: rgba(74, 86, 224, 0.35);
-  --topbar-bg: rgba(244, 246, 251, 0.8);
-  --topbar-text-color: #2b3347;
-  --tag-border: rgba(91, 108, 255, 0.25);
-  --tag-hover: rgba(91, 108, 255, 0.12);
-  --inline-code-bg: rgba(91, 108, 255, 0.1);
-  --highlight-bg-color: #0f1424;
-  --tb-odd-bg: #ffffff;
-  --tb-even-bg: #f6f8ff;
-  --tb-border-color: rgba(15, 23, 42, 0.08);
-  --blockquote-border-color: #5b6cff;
-  --blockquote-text-color: #5b6479;
-  --prompt-text-color: #2b3347;
-  --btn-border-color: rgba(15, 23, 42, 0.12);
-  --search-border-color: rgba(15, 23, 42, 0.1);
+/* ---- 하늘 세이지 (기본) ---- */
+:root {
+  --pf-ink: #1d3641;
+  --pf-ink-soft: #4a646e;
+  --pf-accent: #17687f;
+  --pf-on-accent: #ffffff;
+  --pf-page: #f7fbfb;
+  --pf-side: #dcedf2;
+  --pf-surface: #ffffff;
+  --pf-hero: #eaf5f8;
+  --pf-code: #f2f8f9;
+  --pf-p1: #d2eaf6;
+  --pf-p2: #dbeede;
+  --pf-p3: #e5e3fa;
+  --pf-p4: #fdefcc;
+  --pf-mark: #cdead2;
+  --pf-line: #dbeaed;
 }
-
-/* ---- 다크 ---- */
 :root[data-bs-theme="dark"] {
-  --main-bg: #090c15;
-  --card-bg: #10152a;
-  --card-hover-bg: #141a33;
-  --card-border-color: rgba(255, 255, 255, 0.07);
-  --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 14px 36px rgba(0, 0, 0, 0.45);
-  --main-border-color: rgba(255, 255, 255, 0.08);
-  --text-color: #c5cde0;
-  --text-muted-color: #8791aa;
-  --heading-color: #f3f6ff;
-  --link-color: #8fa1ff;
-  --link-underline-color: rgba(143, 161, 255, 0.4);
-  --topbar-bg: rgba(9, 12, 21, 0.78);
-  --topbar-text-color: #c5cde0;
-  --tag-border: rgba(143, 161, 255, 0.28);
-  --tag-hover: rgba(143, 161, 255, 0.14);
-  --inline-code-bg: rgba(143, 161, 255, 0.14);
-  --highlight-bg-color: #0b0f1d;
-  --tb-odd-bg: #10152a;
-  --tb-even-bg: #131a33;
-  --tb-border-color: rgba(255, 255, 255, 0.08);
-  --blockquote-border-color: #8fa1ff;
-  --blockquote-text-color: #9aa5c0;
-  --btn-border-color: rgba(255, 255, 255, 0.14);
-  --search-border-color: rgba(255, 255, 255, 0.1);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-bs-theme]) {
-    --main-bg: #090c15;
-    --card-bg: #10152a;
-    --card-hover-bg: #141a33;
-    --card-border-color: rgba(255, 255, 255, 0.07);
-    --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 14px 36px rgba(0, 0, 0, 0.45);
-    --main-border-color: rgba(255, 255, 255, 0.08);
-    --text-color: #c5cde0;
-    --text-muted-color: #8791aa;
-    --heading-color: #f3f6ff;
-    --link-color: #8fa1ff;
-    --topbar-bg: rgba(9, 12, 21, 0.78);
-    --tag-border: rgba(143, 161, 255, 0.28);
-    --tag-hover: rgba(143, 161, 255, 0.14);
-    --inline-code-bg: rgba(143, 161, 255, 0.14);
-    --highlight-bg-color: #0b0f1d;
-    --tb-odd-bg: #10152a;
-    --tb-even-bg: #131a33;
-    --tb-border-color: rgba(255, 255, 255, 0.08);
-    --blockquote-border-color: #8fa1ff;
-    --blockquote-text-color: #9aa5c0;
-  }
+  --pf-ink: #e3f0f3;
+  --pf-ink-soft: #a9c2ca;
+  --pf-accent: #8fd3e8;
+  --pf-on-accent: #0b2229;
+  --pf-page: #0f181c;
+  --pf-side: #14232a;
+  --pf-surface: #172429;
+  --pf-hero: #162a32;
+  --pf-code: #121f24;
+  --pf-p1: #1f3d4d;
+  --pf-p2: #223f33;
+  --pf-p3: #302f4f;
+  --pf-p4: #463a20;
+  --pf-mark: #2f5a41;
+  --pf-line: #29404a;
 }
 
-/* ---- 사이드바: 항상 짙은 남색 + 은은한 빛 ---- */
+/* ---- 라벤더 민트 ---- */
+:root[data-pf-color="lavender"] {
+  --pf-ink: #2c2848;
+  --pf-ink-soft: #57527a;
+  --pf-accent: #5546b8;
+  --pf-on-accent: #ffffff;
+  --pf-page: #faf9fe;
+  --pf-side: #ece7fb;
+  --pf-surface: #ffffff;
+  --pf-hero: #f0ecfd;
+  --pf-code: #f6f4fd;
+  --pf-p1: #e4ddfb;
+  --pf-p2: #d3f1e6;
+  --pf-p3: #dbeafc;
+  --pf-p4: #fbe1ee;
+  --pf-mark: #c9f0df;
+  --pf-line: #e6e1f5;
+}
+:root[data-pf-color="lavender"][data-bs-theme="dark"] {
+  --pf-ink: #ece9f9;
+  --pf-ink-soft: #b7b2d1;
+  --pf-accent: #bcb0ff;
+  --pf-on-accent: #1c1638;
+  --pf-page: #14121f;
+  --pf-side: #1d1a2f;
+  --pf-surface: #1e1c2e;
+  --pf-hero: #232038;
+  --pf-code: #19172a;
+  --pf-p1: #332d57;
+  --pf-p2: #1f4038;
+  --pf-p3: #243455;
+  --pf-p4: #47283a;
+  --pf-mark: #2c5a4a;
+  --pf-line: #35304d;
+}
+
+/* ---- 살구 로즈 ---- */
+:root[data-pf-color="apricot"] {
+  --pf-ink: #432d2f;
+  --pf-ink-soft: #705254;
+  --pf-accent: #9c354e;
+  --pf-on-accent: #ffffff;
+  --pf-page: #fffaf8;
+  --pf-side: #fde5dc;
+  --pf-surface: #ffffff;
+  --pf-hero: #ffefe9;
+  --pf-code: #fdf5f2;
+  --pf-p1: #ffded0;
+  --pf-p2: #fbdbe5;
+  --pf-p3: #fff0c4;
+  --pf-p4: #e2f0d8;
+  --pf-mark: #ffe39e;
+  --pf-line: #f6e3dc;
+}
+:root[data-pf-color="apricot"][data-bs-theme="dark"] {
+  --pf-ink: #f6e9e7;
+  --pf-ink-soft: #cbb1b0;
+  --pf-accent: #ffadbd;
+  --pf-on-accent: #3a0f19;
+  --pf-page: #1b1415;
+  --pf-side: #271c1d;
+  --pf-surface: #261c1e;
+  --pf-hero: #2e2022;
+  --pf-code: #20181a;
+  --pf-p1: #4c2f27;
+  --pf-p2: #472733;
+  --pf-p3: #463a1b;
+  --pf-p4: #2c3d27;
+  --pf-mark: #5c4915;
+  --pf-line: #433133;
+}
+
+/* ---- 화이트 ---- */
+:root[data-pf-color="white"] {
+  --pf-ink: #16181d;
+  --pf-ink-soft: #565c66;
+  --pf-accent: #1f5fbf;
+  --pf-on-accent: #ffffff;
+  --pf-page: #ffffff;
+  --pf-side: #f7f8f9;
+  --pf-surface: #ffffff;
+  --pf-hero: #f6f7f9;
+  --pf-code: #f8f9fa;
+  --pf-p1: #eceef2;
+  --pf-p2: #eceef2;
+  --pf-p3: #eceef2;
+  --pf-p4: #eceef2;
+  --pf-mark: #dbe8fb;
+  --pf-line: #e5e7eb;
+}
+:root[data-pf-color="white"][data-bs-theme="dark"] {
+  --pf-ink: #f4f5f7;
+  --pf-ink-soft: #a8adb6;
+  --pf-accent: #8ab4f8;
+  --pf-on-accent: #0b1a33;
+  --pf-page: #09090a;
+  --pf-side: #111113;
+  --pf-surface: #121214;
+  --pf-hero: #151518;
+  --pf-code: #101012;
+  --pf-p1: #222328;
+  --pf-p2: #222328;
+  --pf-p3: #222328;
+  --pf-p4: #222328;
+  --pf-mark: #22355c;
+  --pf-line: #27282d;
+}
+
+/* ---- 그레이 ---- */
+:root[data-pf-color="gray"] {
+  --pf-ink: #24272c;
+  --pf-ink-soft: #4b5058;
+  --pf-accent: #3f4a57;
+  --pf-on-accent: #ffffff;
+  --pf-page: #eef0f2;
+  --pf-side: #dfe2e6;
+  --pf-surface: #fafbfb;
+  --pf-hero: #e4e7ea;
+  --pf-code: #f4f5f6;
+  --pf-p1: #d6dade;
+  --pf-p2: #dde0e4;
+  --pf-p3: #d6dade;
+  --pf-p4: #dde0e4;
+  --pf-mark: #c9ced4;
+  --pf-line: #d3d7dc;
+}
+:root[data-pf-color="gray"][data-bs-theme="dark"] {
+  --pf-ink: #e8eaed;
+  --pf-ink-soft: #b6bcc4;
+  --pf-accent: #cdd5df;
+  --pf-on-accent: #1d2127;
+  --pf-page: #202225;
+  --pf-side: #282b2f;
+  --pf-surface: #2b2e33;
+  --pf-hero: #2d3035;
+  --pf-code: #25282c;
+  --pf-p1: #3a3e45;
+  --pf-p2: #363a40;
+  --pf-p3: #3a3e45;
+  --pf-p4: #363a40;
+  --pf-mark: #4a5058;
+  --pf-line: #3b3f45;
+}
+
+/* ---- 팔레트 → Chirpy 변수 (라이트/다크 공통) ---- */
 :root,
 :root[data-bs-theme="light"],
 :root[data-bs-theme="dark"] {
-  --sidebar-bg: radial-gradient(120% 60% at 0% 0%, #2b2f7a 0%, rgba(43, 47, 122, 0) 60%),
-    radial-gradient(90% 50% at 100% 100%, rgba(34, 211, 238, 0.18) 0%, rgba(34, 211, 238, 0) 60%),
-    linear-gradient(180deg, #0c1024 0%, #0a0d1d 100%);
-  --sidebar-border-color: rgba(255, 255, 255, 0.08);
-  --sidebar-muted-color: rgba(220, 226, 255, 0.62);
-  --sidebar-active-color: #ffffff;
-  --sidebar-hover-bg: rgba(255, 255, 255, 0.07);
-  --site-title-color: #ffffff;
-  --site-subtitle-color: rgba(220, 226, 255, 0.7);
-  --avatar-border-color: rgba(255, 255, 255, 0.35);
-  --sidebar-btn-bg: rgba(255, 255, 255, 0.08);
-  --sidebar-btn-color: #dfe5ff;
+  --main-bg: var(--pf-page);
+  --card-bg: var(--pf-surface);
+  --card-hover-bg: var(--pf-surface);
+  --card-border-color: var(--pf-line);
+  --card-shadow: none;
+  --main-border-color: var(--pf-line);
+  --text-color: var(--pf-ink);
+  --text-muted-color: var(--pf-ink-soft);
+  --heading-color: var(--pf-ink);
+  --link-color: var(--pf-accent);
+  --link-underline-color: var(--pf-p1);
+  --topbar-bg: var(--pf-page);
+  --topbar-text-color: var(--pf-ink);
+  --tag-border: var(--pf-line);
+  --tag-hover: var(--pf-hero);
+  --inline-code-bg: var(--pf-hero);
+  --highlight-bg-color: var(--pf-code);
+  --tb-odd-bg: var(--pf-surface);
+  --tb-even-bg: var(--pf-page);
+  --tb-border-color: var(--pf-line);
+  --blockquote-border-color: var(--pf-accent);
+  --blockquote-text-color: var(--pf-ink-soft);
+  --prompt-text-color: var(--pf-ink);
+  --btn-border-color: var(--pf-line);
+  --search-border-color: var(--pf-line);
+  --toc-highlight: var(--pf-accent);
+  --card-header-bg: var(--pf-hero);
+  --categories-border: var(--pf-line);
+  --categories-hover-bg: var(--pf-hero);
+  --timeline-color: var(--pf-line);
+  --timeline-node-bg: var(--pf-p1);
+  --timeline-year-dot-color: var(--pf-page);
+  --sidebar-bg: var(--pf-side);
+  --sidebar-border-color: transparent;
+  --sidebar-muted-color: var(--pf-ink-soft);
+  --sidebar-active-color: var(--pf-ink);
+  --sidebar-hover-bg: var(--pf-surface);
+  --site-title-color: var(--pf-ink);
+  --site-subtitle-color: var(--pf-ink-soft);
+  --avatar-border-color: var(--pf-surface);
+  --sidebar-btn-bg: var(--pf-surface);
+  --sidebar-btn-color: var(--pf-ink);
+}
+/* 다크에서는 surface가 사이드바와 비슷해서 현재 메뉴 배경을 따로 둔다 */
+:root[data-bs-theme="dark"] {
+  --sidebar-hover-bg: var(--pf-p1);
+}
+/* 화이트는 배경끼리 차이가 작아 사이드바 경계선과 현재 메뉴 배경을 따로 둔다 */
+:root[data-pf-color="white"] {
+  --sidebar-border-color: var(--pf-line);
+  --sidebar-hover-bg: var(--pf-p1);
+}
+/* 그레이는 링크 색이 본문과 비슷해 밑줄을 진하게 */
+:root[data-pf-color="gray"] {
+  --link-underline-color: var(--pf-ink-soft);
 }
 
 /* ---- 기본 ---- */
@@ -131,22 +276,13 @@ body,
 #main-wrapper {
   background-color: var(--main-bg);
 }
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: radial-gradient(55% 40% at 85% -8%, rgba(91, 108, 255, 0.16), transparent 70%),
-    radial-gradient(40% 30% at 100% 100%, rgba(34, 211, 238, 0.09), transparent 70%);
-}
 #main-wrapper,
 #topbar-wrapper {
   position: relative;
   z-index: 1;
 }
 ::selection {
-  background: rgba(91, 108, 255, 0.28);
+  background: var(--pf-p1);
 }
 h1, h2, h3, h4, h5 {
   font-family: var(--pf-font);
@@ -168,8 +304,6 @@ samp,
 /* ---- 상단바 ---- */
 #topbar-wrapper {
   background: var(--topbar-bg);
-  -webkit-backdrop-filter: saturate(160%) blur(14px);
-  backdrop-filter: saturate(160%) blur(14px);
   border-bottom: 1px solid var(--main-border-color);
 }
 
@@ -183,10 +317,10 @@ samp,
 #sidebar #avatar {
   width: 112px;
   height: 112px;
-  padding: 3px;
+  padding: 4px;
   border: 0 !important;
-  background: var(--pf-grad);
-  box-shadow: 0 10px 30px rgba(91, 108, 255, 0.45);
+  background: var(--pf-surface);
+  box-shadow: none;
   transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 #sidebar #avatar:hover {
@@ -194,7 +328,6 @@ samp,
 }
 #sidebar #avatar img {
   border-radius: 50%;
-  border: 3px solid #0c1024;
 }
 #sidebar .site-title {
   font-family: var(--pf-font);
@@ -209,7 +342,7 @@ samp,
   font-style: normal !important;
   font-size: 0.82rem;
   line-height: 1.55;
-  opacity: 0.85;
+  color: var(--pf-ink-soft);
   word-break: keep-all;
 }
 #sidebar ul {
@@ -224,13 +357,18 @@ samp,
   letter-spacing: 0.06em;
   transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
+#sidebar .nav-link {
+  color: var(--pf-ink-soft);
+}
 #sidebar .nav-link:hover {
   transform: translateX(3px);
+  color: var(--pf-ink);
+  background: var(--sidebar-hover-bg);
 }
 #sidebar .nav-item.active .nav-link {
-  color: #fff;
-  background: linear-gradient(120deg, rgba(91, 108, 255, 0.55), rgba(139, 92, 246, 0.35));
-  box-shadow: 0 6px 18px rgba(91, 108, 255, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  color: var(--pf-accent);
+  background: var(--sidebar-hover-bg);
+  box-shadow: none;
 }
 #sidebar .nav-item.active .nav-link::before {
   display: none;
@@ -238,6 +376,71 @@ samp,
 #sidebar .sidebar-bottom .btn,
 #sidebar .sidebar-bottom a {
   border-radius: 10px;
+}
+#sidebar .sidebar-bottom a,
+#sidebar .sidebar-bottom button {
+  color: var(--pf-ink);
+}
+
+/* ---- 테마 색상 선택 (pf-theme.js가 삽입) ---- */
+.pf-colors {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  width: 100%;
+  margin: 0 0 0.7rem;
+  padding: 0;
+  border: 0;
+}
+.pf-colors legend {
+  float: left;
+  width: auto;
+  margin: 0 0.35rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--pf-ink-soft);
+}
+.pf-colors label {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 30px;
+  cursor: pointer;
+}
+.pf-colors input {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1px solid rgba(110, 116, 124, 0.55);
+  border-radius: 50%;
+  background: var(--pf-swatch);
+  cursor: pointer;
+}
+.pf-colors input:checked {
+  box-shadow: 0 0 0 2px var(--pf-side), 0 0 0 4px var(--pf-ink);
+}
+.pf-colors input:focus-visible {
+  outline: 2px solid var(--pf-accent);
+  outline-offset: 6px;
+}
+
+/* 낮은 화면(노트북)에서도 색상 선택과 아이콘이 첫 화면에 보이게 */
+@media (min-width: 850px) and (max-height: 760px) {
+  #sidebar .profile-wrapper {
+    margin-top: 1.2rem;
+  }
+  #sidebar #avatar {
+    width: 76px;
+    height: 76px;
+  }
+  #sidebar .nav-link {
+    padding-top: 0.42rem !important;
+    padding-bottom: 0.42rem !important;
+    margin: 0;
+  }
 }
 
 /* ---- 히어로 (홈에만 JS로 삽입) ---- */
@@ -247,23 +450,8 @@ samp,
   padding: clamp(1.6rem, 4vw, 2.8rem);
   border-radius: 26px;
   overflow: hidden;
-  color: #eaf0ff;
-  background: radial-gradient(90% 120% at 0% 0%, rgba(91, 108, 255, 0.55) 0%, transparent 60%),
-    radial-gradient(70% 90% at 100% 100%, rgba(34, 211, 238, 0.35) 0%, transparent 60%),
-    linear-gradient(135deg, #0d1230 0%, #141a4a 100%);
-  box-shadow: 0 24px 60px rgba(40, 52, 140, 0.35);
-  isolation: isolate;
-}
-.pf-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.35;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1.2px);
-  background-size: 22px 22px;
-  -webkit-mask-image: linear-gradient(120deg, #000 0%, transparent 70%);
-  mask-image: linear-gradient(120deg, #000 0%, transparent 70%);
+  color: var(--pf-ink);
+  background: var(--pf-hero);
 }
 .pf-eyebrow {
   display: inline-flex;
@@ -271,20 +459,18 @@ samp,
   gap: 0.5rem;
   padding: 0.3rem 0.8rem;
   border-radius: 999px;
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: var(--pf-surface);
+  color: var(--pf-ink-soft);
 }
 .pf-eyebrow::before {
   content: "";
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
+  background: var(--pf-accent);
+  box-shadow: 0 0 0 4px var(--pf-p1);
 }
 .pf-hero h1.pf-title {
   margin: 1rem 0 0.7rem;
@@ -292,21 +478,20 @@ samp,
   font-weight: 800;
   line-height: 1.22;
   letter-spacing: -0.04em;
-  color: #fff;
+  color: var(--pf-ink);
 }
 .pf-hero .pf-title em {
   font-style: normal;
-  background: linear-gradient(100deg, #9fb0ff 0%, #67e8f9 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  background: linear-gradient(transparent 58%, var(--pf-mark) 58% 94%, transparent 94%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 .pf-hero p.pf-lead {
   max-width: 40rem;
   margin: 0 0 1.4rem;
   font-size: clamp(0.95rem, 1.5vw, 1.08rem);
   line-height: 1.7;
-  color: rgba(226, 232, 255, 0.82);
+  color: var(--pf-ink-soft);
 }
 .pf-stats {
   display: grid;
@@ -316,27 +501,38 @@ samp,
   padding: 0;
   list-style: none;
 }
+@media (min-width: 576px) {
+  .pf-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .pf-stats li {
   padding: 0.85rem 1rem;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  background: var(--pf-p1);
+}
+.pf-stats li:nth-child(2) {
+  background: var(--pf-p2);
+}
+.pf-stats li:nth-child(3) {
+  background: var(--pf-p3);
+}
+.pf-stats li:nth-child(4) {
+  background: var(--pf-p4);
 }
 .pf-stats b {
   display: block;
   font-size: 1.45rem;
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: #fff;
+  color: var(--pf-ink);
 }
 .pf-stats span {
   display: block;
   margin-top: 0.1rem;
   font-size: 0.78rem;
   line-height: 1.4;
-  color: rgba(214, 222, 255, 0.75);
+  color: var(--pf-ink-soft);
 }
 .pf-cta {
   display: flex;
@@ -352,30 +548,28 @@ samp,
   font-size: 0.88rem;
   font-weight: 700;
   text-decoration: none !important;
-  color: #fff !important;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--pf-ink) !important;
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-line);
   transition: transform 0.2s ease, background 0.2s ease;
 }
 .pf-cta a:hover {
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--pf-p1);
 }
 .pf-cta a.primary {
-  background: linear-gradient(120deg, #5b6cff, #8b5cf6);
-  border-color: transparent;
-  box-shadow: 0 10px 24px rgba(91, 108, 255, 0.45);
+  color: var(--pf-on-accent) !important;
+  background: var(--pf-accent);
+  border-color: var(--pf-accent);
 }
 .pf-section-label {
   display: flex;
   align-items: center;
   gap: 0.7rem;
   margin: 0 0 1rem;
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-muted-color);
+  color: var(--pf-ink);
 }
 .pf-section-label::after {
   content: "";
@@ -398,24 +592,10 @@ samp,
   transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease, border-color 0.28s ease;
   position: relative;
 }
-.card-wrapper.card::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  background: var(--pf-grad);
-  opacity: 0;
-  transition: opacity 0.28s ease;
-}
 .card-wrapper.card:hover {
   transform: translateY(-4px);
-  border-color: rgba(91, 108, 255, 0.4);
-  box-shadow: 0 18px 44px rgba(60, 74, 190, 0.2);
-}
-.card-wrapper.card:hover::before {
-  opacity: 1;
+  border-color: var(--pf-accent);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
 }
 .post-preview .card-body {
   padding: 1.5rem 1.7rem !important;
@@ -459,7 +639,7 @@ a.post-tag,
 }
 a.post-tag:hover {
   transform: translateY(-1px);
-  background: rgba(91, 108, 255, 0.22);
+  background: var(--pf-p1);
   text-decoration: none;
 }
 
@@ -489,9 +669,9 @@ article > h1 {
   left: 0;
   top: 0.18em;
   bottom: 0.18em;
-  width: 5px;
+  width: 6px;
   border-radius: 4px;
-  background: var(--pf-grad);
+  background: var(--pf-p1);
 }
 .content h3 {
   font-weight: 700;
@@ -537,7 +717,11 @@ div[class^="language-"] {
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--main-border-color);
-  box-shadow: 0 6px 22px rgba(10, 14, 40, 0.12);
+}
+
+/* 코드 안쪽 배경도 팔레트 색으로 (테마 다크의 고정 검정 대체) */
+:root[data-bs-theme] .content div.highlighter-rouge .highlight {
+  background-color: var(--pf-code);
 }
 
 /* ---- 표 ---- */
@@ -546,14 +730,13 @@ div[class^="language-"] {
   border-radius: 14px;
   border: 1px solid var(--tb-border-color);
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(10, 14, 40, 0.05);
 }
 .content table {
   margin: 0;
   font-size: 0.93rem;
 }
 .content thead th {
-  background: linear-gradient(120deg, rgba(91, 108, 255, 0.16), rgba(34, 211, 238, 0.1));
+  background: var(--pf-p1);
   color: var(--heading-color);
   font-weight: 700;
   border-bottom: 1px solid var(--tb-border-color);
@@ -562,6 +745,12 @@ div[class^="language-"] {
 .content td {
   padding: 0.75rem 1rem;
   border-color: var(--tb-border-color);
+}
+
+/* ---- Archives 줄무늬: 테마의 고정 회색 대신 팔레트 색 ---- */
+:root[data-bs-theme] #archives li:nth-child(odd) {
+  background-color: var(--pf-surface);
+  background-image: none;
 }
 
 /* ---- 목차 / 우측 패널 ---- */
@@ -588,10 +777,9 @@ div[class^="language-"] {
 }
 #back-to-top {
   border-radius: 50%;
-  background: var(--pf-grad);
-  color: #fff;
+  background: var(--pf-accent);
+  color: var(--pf-on-accent);
   border: 0;
-  box-shadow: 0 10px 26px rgba(91, 108, 255, 0.45);
 }
 footer {
   opacity: 0.9;
@@ -603,7 +791,7 @@ footer {
 /* ---- 얇은 스크롤바 ---- */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(120, 132, 190, 0.45) transparent;
+  scrollbar-color: var(--pf-p1) transparent;
 }
 
 /* ---- 모션 줄이기 ---- */
@@ -688,8 +876,8 @@ footer {
   font-size: 0.75rem;
   padding: 0 0.45rem;
   border-radius: 999px;
-  background: var(--pf-grad);
-  color: #fff;
+  background: var(--pf-accent);
+  color: var(--pf-on-accent);
 }
 .content h2.pf-topic-title {
   display: flex;
