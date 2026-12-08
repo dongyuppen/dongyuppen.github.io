@@ -1,30 +1,49 @@
 ---
 title: "MediNote: QR코드 기반 사전 진료 연동 시스템"
 date: 2026-07-13 15:00:00 +0900
+last_modified_at: 2026-12-08 11:00:00 +0900
 categories: [프로젝트, 개인 프로젝트]
-tags: [Java, Spring Boot, MySQL, AWS, HL7 FHIR]
+tags: [Java, Spring Boot, MySQL, AWS, React]
+mermaid: true
 ---
 
 ## 💡 프로젝트 개요
-QR코드를 기반으로 작동하는 사전 진료 연동 시스템입니다. 환자가 개인 스마트폰으로 상세 증상을 기록하고, 생성된 가상 QR 코드를 통해 병원 원무 시스템에 문진 데이터를 즉시 연동할 수 있도록 기획되었습니다. 기존 수기 문진표의 비효율성을 개선하고 데이터 누락을 방지하는 것을 목표로 개발했습니다.
+QR코드를 기반으로 작동하는 사전 진료 연동 시스템입니다. 환자가 상세 증상을 기록해 두고, QR 스캔을 가정한 화면에서 병원을 선택하면 그 병원의 대시보드로 문진 데이터가 전달됩니다. 실제 QR 코드 인식은 구현하지 않았습니다. 기존 수기 문진표의 비효율성을 개선하고 데이터 누락을 방지하는 것을 목표로 개발했습니다.
 
 ## 🛠 사용 기술
-*   **Backend:** Java 17, Spring Boot 3.x, Spring Data JPA
-*   **Database:** MySQL 8.0
-*   **Infrastructure:** AWS (EC2, RDS, S3)
+*   **Backend:** Java 21, Spring Boot 4, Spring Data JPA, OpenPDF
+*   **Frontend:** React, Tailwind CSS
+*   **Database:** MySQL
+*   **Infrastructure:** AWS (EC2, RDS)
+
+## 🏗 서비스 아키텍처
+
+```mermaid
+flowchart TB
+    P["환자 웹<br/>React"] -->|REST| API
+    H["병원 대시보드<br/>React"] -->|REST| API
+    API["Spring Boot API<br/>회원 · 증상 기록 · 병원 접수 · PDF"]
+    API -->|JPA| DB[("MySQL")]
+    CSV["hospitals.csv"] -->|"병원 목록 적재"| API
+```
+
+## 🔀 플로우차트
+
+```mermaid
+flowchart TD
+    A["로그인"] --> B["증상 기록 작성"]
+    B --> C["병원 검색 · 선택<br/>(QR 스캔을 가정한 화면)"]
+    C --> D["선택한 기록을 접수로 전송"]
+    D --> E["병원 대시보드에 접수 목록 표시"]
+    E --> F["문진 PDF 내려받기"]
+```
 
 ## 📌 핵심 기여도
-*   환자의 사전 문진 내역을 생성, 조회, 수정하는 RESTful API 설계 및 구현
-*   병원정보시스템(HIS)과의 데이터 상호운용성을 고려하여 의료 데이터 표준(HL7 FHIR) 규격에 맞춘 JSON 데이터 매핑 로직 구현
-*   가상 QR 스캐너 동작 처리를 위한 데이터베이스 모델링 및 인덱스 설계
+*   환자의 증상 기록을 등록·조회하는 REST API 설계 및 구현
+*   환자·의료진 역할 분리와 병원 대시보드 구현
+*   QR 스캔을 가정한 접수 흐름을 위한 데이터 모델링 (증상 기록 · 병원 · 접수)
 
-## 🔥 트러블슈팅 및 성능 개선
-**1. QR 코드 생성 및 조회 시나리오에서의 응답 속도 지연 해결**
-*   **문제:** 다수의 환자가 동시에 문진표를 제출하고 QR 코드를 생성할 때, 병원 정보와 문진 기록을 JOIN 하는 과정에서 응답 속도가 1.5초 이상 지연되는 병목 현상 발생.
-*   **원인:** 문진 기록 테이블에 환자 ID와 생성 일시에 대한 복합 인덱스(Composite Index)가 누락되어 Full Table Scan이 발생함.
-*   **해결:** `patient_id`와 `created_at` 컬럼을 묶어 복합 인덱스를 설정하고, JPA의 Fetch Join을 활용해 N+1 문제를 해결함.
-*   **결과:** 쿼리 실행 계획(Explain)을 분석하여 Index Scan으로 유도한 결과, 데이터 조회 및 QR 생성 응답 속도를 평균 200ms 이내로 단축함.
-
-**2. 환자 민감 정보 암호화 적용**
-*   **문제:** 의료 데이터 특성상 주민등록번호, 연락처 등 민감한 개인정보가 DB에 평문으로 저장될 경우 보안 위협 발생.
-*   **해결:** Spring Security의 `BCryptPasswordEncoder` 및 양방향 암호화 알고리즘(AES-256)을 적용하여 DB 저장 시 암호화 처리.
+## 🔧 구현 포인트
+*   **병원 데이터 연동:** 경기도 성남시 병의원 목록(CSV)을 서버에 적재해, 환자가 검색한 병원을 골라 문진을 보낼 수 있게 했습니다.
+*   **여러 기록 한 번에 전송:** 쌓아 둔 증상 기록 중 필요한 것만 골라 한 번에 접수합니다.
+*   **문진 PDF:** 의료진이 접수한 문진을 OpenPDF로 만든 문서로 열어 볼 수 있습니다.

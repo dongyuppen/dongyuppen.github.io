@@ -1,9 +1,10 @@
 ---
 title: "털 한 올: AI 마음 돌봄 서비스 백엔드 (2026 간지톤)"
 date: 2026-11-10 15:00:00 +0900
-last_modified_at: 2026-12-06 19:00:00 +0900
+last_modified_at: 2026-12-08 11:00:00 +0900
 categories: [프로젝트, 해커톤]
 tags: [Java, Spring Boot, LLM, SSE, 보안, 암호화, MySQL, 해커톤]
+mermaid: true
 ---
 
 ## 💡 프로젝트 개요
@@ -23,6 +24,43 @@ tags: [Java, Spring Boot, LLM, SSE, 보안, 암호화, MySQL, 해커톤]
 - **Database:** MySQL 8.4 (로컬 Docker) / 테스트는 H2(MySQL 모드)
 - **LLM:** Upstage Solar Pro 4 · Claude API — `app.llm.provider` 설정으로 **공급자 교체 가능**
 - **문서화:** springdoc-openapi (Swagger UI)
+
+## 🏗 서비스 아키텍처
+
+행사 당시 운영한 구조이며, 현재 서버는 종료했습니다.
+
+```mermaid
+flowchart TB
+    C["클라이언트"] -->|"HTTPS · SSE"| CADDY
+    subgraph EC2["AWS EC2 · Docker Compose"]
+        CADDY["Caddy<br/>자동 HTTPS"] --> APP["Spring Boot API"]
+        APP -->|"AES-256-GCM 암호화 저장"| DB[("MySQL 8.4")]
+    end
+    APP -->|LlmClient| LLM["Upstage Solar Pro 4 · Claude"]
+    GH["GitHub Actions<br/>main push"] -->|"GHCR 이미지 배포 · 헬스 체크"| EC2
+```
+
+## 🔀 플로우차트
+
+### 케어 대화 한 턴
+
+괄호 안 영문은 클라이언트로 보내는 SSE 이벤트 이름입니다.
+
+```mermaid
+flowchart TD
+    A["메시지 저장"] --> B["위험도 분류<br/>키워드 + LLM 중 높은 쪽"]
+    B --> C{"위기<br/>상황인가"}
+    C -->|예| D["상담 연결 안내 (crisis)"]
+    C -->|아니오| E["LLM 응답 스트리밍"]
+    E -->|"실패 · 3회까지"| E
+    E -->|"3회 모두 실패"| F["오류 안내 (error)"]
+    E --> G{"문장 단위<br/>안전 검사"}
+    G -->|통과| H["문장 전송 (delta)"]
+    G -->|차단| I["안전 문장으로 대체 (replace)"]
+    D --> Z["종료 (done)"]
+    H --> Z
+    I --> Z
+```
 
 ## 📌 핵심 설계 — 안전이 먼저인 서비스
 

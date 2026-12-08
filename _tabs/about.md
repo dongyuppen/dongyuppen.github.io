@@ -38,9 +38,9 @@ order: 5
 - **Database:** MySQL, Redis, Oracle, PostgreSQL, MongoDB
 
 ### Infrastructure & DevOps
-- **Cloud:** AWS (EC2, ECS Fargate, RDS, ElastiCache, ALB, Route 53, ACM, S3, CloudFront, SES, CloudWatch, SNS)
+- **Cloud:** AWS (EC2, RDS, ElastiCache, ALB, Route 53, ACM, S3, SES, CloudWatch, SNS)
 - **CI/CD & Container:** GitHub Actions, Docker, Docker Compose, Testcontainers
-- **IaC & 모니터링:** Terraform, CloudWatch Alarm + AWS Chatbot(Slack 알림)
+- **모니터링:** CloudWatch Alarm + AWS Chatbot(Slack 알림)
 - **Version Control:** Git, GitHub
 
 ### Auth & 외부 연동
@@ -59,7 +59,7 @@ order: 5
 ### 2. 윱놀이 (UbNori) — 진행 중 🎲
 **대학 대항전 실시간 온라인 윷놀이 · 개인 프로젝트**
 - **개요:** 학적 인증을 거친 대학 구성원만 참여해, 자기 학교 마스코트를 말로 삼아 타 대학 학생과 실시간 1:1로 겨루는 웹 게임입니다. 말이 날 때마다 진급하고 네 말이 모두 나면 '졸업 = 승리'가 되며, 결과가 학교 점수로 누적됩니다.
-- **역할 및 성과:** 기획·백엔드·프론트엔드·인프라를 혼자 설계·개발하며, 혼자서도 **이슈 → 브랜치 → PR** 흐름을 지켜 백엔드 32개·프론트 18개 PR로 기능을 쌓았습니다. **JWT 인증, 역할·계정상태 기반 접근 제어, 학적 인증 파이프라인**(S3 Presigned 업로드 · 관리자 심사 · 증명서 자동 파기 · 관리자 TOTP · 감사 로그)에 이어, **윷 규칙 엔진**(잡기·업기·날기·진급·승리)과 **실시간 대전 백엔드**를 구현했습니다. 게임 상태는 **Redis + Lua 잠금과 상태 번호(`seq`) 대조**로 동시 요청을 막고, **STOMP WebSocket(JWT 인증)** 위에 대전 이벤트, **서버 주도 턴 타이머·기권 처리·재접속 복구**, **MMR 기반 매칭 큐**를 올렸습니다. 남은 것은 대전 결과 저장·랭킹과 프론트엔드 대전 화면입니다. 인프라는 **Terraform으로 관리하는 AWS ECS Fargate**로 구성했습니다. → [자세히 보기](/posts/ubnori/) · 코드: [백엔드](https://github.com/UbNori/ubnori-backend) · [프론트엔드](https://github.com/UbNori/ubnori-frontend) · [인프라](https://github.com/UbNori/ubnori-infra)
+- **역할 및 성과:** 기획·백엔드·프론트엔드·인프라를 혼자 설계·개발하며, 혼자서도 **이슈 → 브랜치 → PR** 흐름을 지켜 백엔드 32개·프론트 18개 PR로 기능을 쌓았습니다. **JWT 인증, 역할·계정상태 기반 접근 제어, 학적 인증 파이프라인**(S3 Presigned 업로드 · 관리자 심사 · 증명서 자동 파기 · 관리자 TOTP · 감사 로그)에 이어, **윷 규칙 엔진**(잡기·업기·날기·진급·승리)과 **실시간 대전 백엔드**를 구현했습니다. 게임 상태는 **Redis + Lua 잠금과 상태 번호(`seq`) 대조**로 동시 요청을 막고, **STOMP WebSocket(JWT 인증)** 위에 대전 이벤트, **서버 주도 턴 타이머·기권 처리·재접속 복구**, **MMR 기반 매칭 큐**를 올렸습니다. 남은 것은 대전 결과 저장·랭킹과 프론트엔드 대전 화면입니다. 아직 배포 전이며, AWS(ECS Fargate)·Terraform 구성은 계획 단계입니다. → [자세히 보기](/posts/ubnori/) · 코드: [백엔드](https://github.com/UbNori/ubnori-backend) · [프론트엔드](https://github.com/UbNori/ubnori-frontend) · [인프라](https://github.com/UbNori/ubnori-infra)
 
 ### 3. 을지브릿지 (Eulji Bridge) — 진행 중 🌉
 **을지대 재학·휴학·졸업생 통합 커뮤니티 · 단체 프로젝트 총괄(24명)**
@@ -78,13 +78,13 @@ order: 5
 
 ### 6. MediNote (개인 프로젝트)
 **QR코드 기반 사전 진료 연동 시스템**
-- **개요:** 환자의 문진 내역을 보관하고, 가상 QR 스캐너를 통해 병원 시스템과 원활하게 연동되도록 구현한 서비스입니다.
+- **개요:** 환자의 문진 내역을 보관하고, QR 스캔을 가정한 흐름으로 선택한 병원에 문진을 전달하는 서비스입니다.
 - **역할 및 성과:** 의료IT학과 전공 지식을 살려 헬스케어 시스템 연동에 필요한 백엔드 아키텍처를 직접 설계하고 구현했습니다.
 
 ### 7. Hello Friends
 **2026학년도 신/편입생 드림데이즈 친구 매칭 서비스**
-- **개요:** 신입생 및 편입생들이 사진 등록과 사전 정보를 입력하면 새로운 친구를 매칭해 주는 웹 서비스입니다(실사용자 대상으로 배포·운영 후 **현재 운영 종료**).
-- **역할 및 성과:** 백엔드 개발(Java, Spring Boot) 및 AWS(EC2, RDS) 기반의 인프라 환경을 구축하여 실제 유저들이 사용하는 환경에 서비스 배포를 완수했습니다(운영 종료).
+- **개요:** 신입생 및 편입생들이 사전 정보를 입력하면 새로운 친구를 매칭해 주는 웹 서비스입니다(실사용자 대상으로 배포·운영 후 **현재 운영 종료**).
+- **역할 및 성과:** 백엔드 개발(Java, Spring Boot) 및 AWS EC2·Docker Compose 기반의 배포 환경을 구축하여 실제 유저들이 사용하는 환경에 서비스 배포를 완수했습니다(운영 종료).
 
 ### 8. 캠잡 (Camp-job)
 **교내 활동 기반 경력 관리 시스템**
@@ -95,7 +95,7 @@ order: 5
 실사용자를 타겟으로 한 다양한 맞춤형 챗봇 시스템 백엔드를 구축했습니다.
 - **강의줍줍:** 2025학년도 의료IT학과 학술제 출품작으로, AI 챗봇 기반의 편리한 수강신청 시스템을 개발했습니다.
 - **을지피티(EulGPT):** 강의평, 학교생활 꿀팁 등 학교생활의 모든 정보를 제공하는 을지대학교 전용 AI 챗봇 시스템에서 학사정보시스템(EIS) 연동 API를 Python으로 개발했습니다(2026.02~06, 운영 종료). 성적 상세 조회(`/grade/details`, 머지)와 졸업 진단(`/graduation/diagnosis`, 미머지 PR)을 맡았고, [코드 발췌](https://github.com/dongyuppen/eulgpt-eis-api-samples)를 팀 동의 후 공개했습니다.
-- **시장통:** 성남시 전통시장 내 가게를 추천해 주는 챗봇 서비스(해커톤 출품작)를 개발했습니다.
+- **시장통:** 성남시 전통시장 가게를 추천해 주는 챗봇 서비스(해커톤 팀 출품작)에서 시장·가게 API를 담당했습니다.
 
 ### 10. Welli · SSOK (해커톤 출품작)
 **멋쟁이사자처럼 14기 중앙해커톤 / 아이디어톤 · 백엔드**

@@ -891,3 +891,36 @@ footer {
   font-weight: 700;
   color: var(--pf-accent);
 }
+
+/* ---- 다이어그램(Mermaid): 선택한 테마 색을 따라간다 ----
+   Mermaid가 SVG 안에 id 선택자로 색을 넣어서 !important가 필요하다.
+   글꼴은 바꾸지 않는다(상자 크기를 기본 글꼴로 재기 때문에 글자가 잘린다). */
+.content pre.mermaid .node rect,
+.content pre.mermaid .node polygon,
+.content pre.mermaid .node circle:not(.state-start),
+.content pre.mermaid .node path {
+  fill: var(--pf-p1) !important;
+  stroke: var(--pf-accent) !important;
+}
+.content pre.mermaid .cluster rect {
+  fill: var(--pf-hero) !important;
+  stroke: var(--pf-line) !important;
+}
+.content pre.mermaid .nodeLabel,
+.content pre.mermaid .edgeLabel,
+.content pre.mermaid .cluster-label span {
+  color: var(--pf-ink) !important;
+}
+.content pre.mermaid .edgeLabel,
+.content pre.mermaid .edgeLabel p {
+  background-color: var(--pf-page) !important;
+}
+.content pre.mermaid .flowchart-link,
+.content pre.mermaid .transition {
+  stroke: var(--pf-ink-soft) !important;
+}
+.content pre.mermaid .marker,
+.content pre.mermaid [id$="barbEnd"] path {
+  fill: var(--pf-ink-soft) !important;
+  stroke: var(--pf-ink-soft) !important;
+}
