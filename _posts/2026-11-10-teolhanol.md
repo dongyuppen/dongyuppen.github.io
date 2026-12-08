@@ -1,7 +1,7 @@
 ---
 title: "털 한 올: AI 마음 돌봄 서비스 백엔드 (2026 간지톤)"
 date: 2026-11-10 15:00:00 +0900
-last_modified_at: 2026-12-08 11:00:00 +0900
+last_modified_at: 2026-12-08 13:00:00 +0900
 categories: [프로젝트, 해커톤]
 tags: [Java, Spring Boot, LLM, SSE, 보안, 암호화, MySQL, 해커톤]
 mermaid: true
@@ -18,6 +18,13 @@ mermaid: true
 **저는 6명 팀(백엔드 2명)의 팀장이자 백엔드 리드 개발자였습니다.** 11/8~11/10 사흘 동안 제 기준 53개 커밋, 27개 PR로 MVP를 완성했습니다.
 
 > 기획 단계에서 **"AI 케어는 의학적 진단이나 치료가 아닌 자기 돌봄 도구"** 라고 범위를 명시하고 시작했습니다. 아래 설계는 전부 이 선언을 지키기 위한 것입니다.
+
+| 항목 | 내용 |
+| --- | --- |
+| 기간 | 2026.11 (해커톤 11.08~10, 이후 정리 11.15~17) |
+| 형태 | 2026 간지톤 15팀, 6명 (백엔드 2명) |
+| 내 역할 | 팀장, 백엔드 리드 |
+| 상태 | 행사 후 서버 종료 |
 
 ## 🛠 사용 기술
 - **Backend:** Java 21, Spring Boot 4.1, Spring Data JPA, Spring Security, Bean Validation
@@ -38,6 +45,28 @@ flowchart TB
     end
     APP -->|LlmClient| LLM["Upstage Solar Pro 4 · Claude"]
     GH["GitHub Actions<br/>main push"] -->|"GHCR 이미지 배포 · 헬스 체크"| EC2
+```
+
+## 🗄 데이터베이스 설계
+
+**혼자 하는 케어(기록·대화)** 와 **함께 하는 고민 목장**을 나눠 설계했습니다. 케어 대화와 마무리 카드는 암호화해 저장하고, 위기 판정 기록에는 본문을 남기지 않습니다.
+
+```mermaid
+%%{init: {"er": {"nodeSpacing": 30, "rankSpacing": 80}}}%%
+erDiagram
+    direction LR
+    USERS ||--o{ DIARY : "감정 기록"
+    DIARY ||--o{ CARE_MESSAGE : "대화"
+    DIARY ||--o| CARE_SUMMARY : "마무리 카드"
+    USERS ||--o| MY_SHEEP : "나의 양"
+    MY_SHEEP ||--o{ MY_SHEEP_ITEM : "꾸미기"
+    FARM ||--o{ WORRY_SHEEP : "목장"
+    USERS ||--o{ WORRY_SHEEP : "고민"
+    WORRY_SHEEP ||--o{ WOOL : "조언"
+    WOOL ||--o| THANKS : "감사"
+    USERS ||--o{ CRISIS_LOG : "위기 판정"
+    USERS ||--o{ REPORT : "신고"
+    USERS ||--o{ BLOCK : "차단"
 ```
 
 ## 🔀 플로우차트
@@ -61,6 +90,19 @@ flowchart TD
     H --> Z
     I --> Z
 ```
+
+## ⚙️ API 및 핵심 기능
+
+| API | 설명 | 작성 |
+| --- | --- | --- |
+| `/auth` · `/users/me` · `/me` | 가입·로그인, 닉네임, 기록 삭제·탈퇴 | 본인 |
+| `/diaries` | 감정 기록, 요약 조회 | 본인 |
+| `/diaries/{id}/care` | AI 케어 대화(SSE), 마무리 | 본인 |
+| `/my-sheep` | 나의 양과 꾸미기 | 본인 |
+| `/farms` · `/worry-sheep` · `/wools` | 고민 목장, 조언, 감사 | 팀원 |
+| `/notifications` · `/push` · `/reports` · `/blocks` · `/help` | 알림, 신고·차단, 상담 안내 | 팀원 |
+
+핵심 기능의 설계는 아래에 정리했습니다.
 
 ## 📌 핵심 설계 — 안전이 먼저인 서비스
 
@@ -129,6 +171,10 @@ Upstage Solar Pro 4(HTTP 직접 호출)와 Claude API(SDK)를 `LlmClient` 인터
 - **HTTPS 적용:** compose에 Caddy를 추가해 Let's Encrypt 인증서를 자동 발급받게 하고, 앱은 `127.0.0.1:8080`으로만 열어 Caddy를 거치도록 했습니다. 이에 맞춰 CD의 헬스 체크 주소도 바꿨습니다.
 - **프론트엔드 연동 정리:** 허용 출처를 패턴으로 받도록 CORS를 손보고, 금칙어 오탐을 수정하고, 프론트엔드 연동 가이드를 작성했습니다. 푸시 알림용 VAPID 키는 환경변수 예시에 추가했습니다.
 - **문서와 구현 일치:** 기능명세서·ERD·README를 구현과 대조해 맞추고, `.env.example`의 DB 값은 자리표시자로 바꿨습니다. `develop` 브랜치 푸시에도 CI가 돌게 했습니다.
+
+## 🚀 배포 및 코드
+*   **배포:** `main`에 push하면 GitHub Actions가 GHCR 이미지를 만들어 EC2에 배포하고 `/health`를 확인합니다. Caddy가 HTTPS를 처리합니다. 행사 후 서버는 종료했습니다.
+*   **코드:** [백엔드 공개 저장소](https://github.com/2026Ganzi-Thon/2026_GANZITHON_TEAM_15_BE)
 
 ## 📈 이 프로젝트를 통해 배운 것
 - **사흘짜리 해커톤에서도 설계를 생략하지 않을 수 있다**는 것을 확인했습니다. 기획 단계에서 "의학적 진단이 아닌 자기 돌봄 도구"라는 경계를 먼저 못 박았기 때문에, 이후 모든 기술 결정(이중 판정, 안전 가드, 암호화)이 일관되게 따라왔습니다.

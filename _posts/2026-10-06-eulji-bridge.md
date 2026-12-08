@@ -1,7 +1,7 @@
 ---
 title: "을지브릿지(Eulji Bridge): 24명 규모 단체 프로젝트 총괄"
 date: 2026-10-06 15:00:00 +0900
-last_modified_at: 2026-12-08 11:00:00 +0900
+last_modified_at: 2026-12-08 13:00:00 +0900
 categories: [프로젝트, 동아리 프로젝트]
 tags: [프로젝트관리, 기획, Spring Boot, MySQL, Next.js, 협업]
 mermaid: true
@@ -18,6 +18,13 @@ mermaid: true
 - **MVP 목표:** 2026-12-08
 - **제 역할:** 멋쟁이사자처럼 14기 대표로서 **프로젝트 총괄 · 기획 및 운영 문서 체계 수립**
 - **코드:** [서버](https://github.com/EuljiBridge/eulji-bridge-server) · [웹](https://github.com/EuljiBridge/eulji-bridge-web) · [앱](https://github.com/EuljiBridge/eulji-bridge-app) 저장소가 공개되어 있으며, 아직 초기 단계(뼈대와 문서 위주)입니다.
+
+| 항목 | 내용 |
+| --- | --- |
+| 기간 | 2026.09 ~ 현재 |
+| 형태 | 24명 단체 프로젝트 |
+| 내 역할 | 프로젝트 총괄, 기획·운영 문서 체계 수립 |
+| 상태 | 설계 단계 (저장소는 뼈대) |
 
 ## 📌 담당 업무 — 24명이 같은 그림을 보게 만들기
 
@@ -69,6 +76,27 @@ flowchart TB
     classDef planned stroke-dasharray: 5 5
 ```
 
+## 🗄 데이터베이스 설계 (설계)
+
+백엔드 기능명세에 정리한 테이블 중 인증·커뮤니티·멘토링 핵심만 그렸습니다. 졸업생 멘토링이 핵심이라 **신청 → 세션 → 메시지·후기**를 단계별로 분리했습니다.
+
+```mermaid
+%%{init: {"er": {"nodeSpacing": 30, "rankSpacing": 80}}}%%
+erDiagram
+    DEPARTMENTS ||--o{ USERS : "소속 학과"
+    USERS ||--o{ VERIFICATION_RECORDS : "인증 이력"
+    BOARDS ||--o{ POSTS : "게시판"
+    USERS ||--o{ POSTS : "작성"
+    POSTS ||--o{ COMMENTS : "댓글"
+    USERS ||--o| MENTORS : "멘토 등록"
+    MENTORS ||--o{ MENTORSHIP_REQUESTS : "신청 받음"
+    MENTORSHIP_REQUESTS ||--o| MENTORSHIP_SESSIONS : "수락"
+    MENTORSHIP_SESSIONS ||--o{ MENTORSHIP_MESSAGES : "대화"
+    MENTORSHIP_SESSIONS ||--o{ MENTORSHIP_REVIEWS : "상호 후기"
+```
+
+스키마 공통 규칙: 소프트 삭제(`deleted_at`), 모든 테이블의 생성·수정 시각, 토큰·해시 컬럼은 대소문자를 구분하는 `utf8mb4_bin`, 마이그레이션은 PR 하나에 변경 하나.
+
 ## 🔀 플로우차트
 
 ### 협업 흐름
@@ -82,6 +110,32 @@ flowchart TD
     D -->|PR| E["develop (통합)"]
     E --> F["main (배포)"]
 ```
+
+## ⚙️ API 및 핵심 기능 (설계)
+
+프론트엔드와 백엔드가 서로 기다리지 않도록 **API 계약 문서**에 먼저 정한 주요 API입니다. 아직 구현 전입니다.
+
+| 영역 | 계획한 API |
+| --- | --- |
+| 인증 | `POST /auth/social/:provider`, 학교 이메일 인증, 졸업생 인증 요청 |
+| 커뮤니티 | 게시판·게시글 조회, 검색, 신고 |
+| 동문 디렉토리 | `GET /directory` |
+| 멘토링 (핵심) | 멘토 등록·목록, 신청, 수락·거절, 대화, 후기 |
+| 관리자 | 졸업생 인증 심사, 파일럿 성과 대시보드 |
+
+## 🔥 문제 해결
+**1. 24명이 서로 다른 문서를 보고 있던 상태**
+*   **해결:** Notion과 GitHub에 흩어진 자료의 정본을 GitHub로 정하고, 문서 사이의 관계를 보여 주는 문서맵을 만들었습니다.
+
+**2. 기한에 비해 큰 화면 범위**
+*   **해결:** 신분별로 따로 두던 홈 화면을 섹션 하나로 합쳐 44화면에서 42화면으로 줄였습니다.
+
+**3. DB 선택에 대한 불확실성**
+*   **해결:** 필요한 기능(한글 전문검색, 멘토 랭킹용 윈도우 함수, 트랜잭션 등)을 MySQL 8.0 컨테이너에서 SQL로 직접 실행해 확인하고, 발견한 주의점(토큰 컬럼의 대소문자 구분, DDL 롤백 불가)을 스키마 규칙에 반영했습니다.
+
+## 🚀 배포 및 코드
+*   **배포:** 아직 배포 전입니다. GitHub Actions를 사용할 계획입니다.
+*   **코드:** [서버](https://github.com/EuljiBridge/eulji-bridge-server) · [웹](https://github.com/EuljiBridge/eulji-bridge-web) · [앱](https://github.com/EuljiBridge/eulji-bridge-app) (초기 뼈대)
 
 ## 📈 이 프로젝트를 통해 배운 것
 - 개발자로서의 기여와 **프로젝트를 굴러가게 만드는 기여는 다른 종류의 일**이라는 것을 경험했습니다. 24명 규모에서는 코드 한 줄보다 "이 기능의 담당자가 누구인지 문서에 적혀 있는가"가 일정에 더 큰 영향을 줍니다.
