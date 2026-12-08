@@ -1,6 +1,6 @@
 ---
 title: "STOMP 인증과 제 실수: 웹소켓 중계기가 @Scheduled 스레드를 가져갔다"
-date: 2026-12-06 00:30:00 +0900
+date: 2026-12-04 21:00:00 +0900
 description: "WebSocket에서 HTTP와 같은 코드로 JWT를 검증하고 구독 범위를 제한한 설계와, 웹소켓 설정이 기본 스케줄러를 대체해 @Scheduled 작업이 웹소켓 스레드에서 돌던 문제를 찾아 고친 과정입니다."
 categories: [기술 블로그, Spring]
 tags: [WebSocket, STOMP, JWT, Spring Boot, Scheduler, 코드리뷰]

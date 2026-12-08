@@ -1,6 +1,6 @@
 ---
 title: "로컬에서 진짜 푸시가 나갈 뻔했다: @Primary 대신 @Profile로 상호 배타 만들기"
-date: 2026-12-06 00:19:00 +0900
+date: 2026-08-28 21:00:00 +0900
 description: "더미 구현의 @Primary가 주석 처리된 탓에 로컬에서도 실제 FCM 구현체가 선택되던 문제를 발견하고, @Profile로 후보를 항상 하나만 남기도록 바꾼 과정입니다."
 categories: [기술 블로그, Spring]
 tags: [Spring Boot, DI, "@Primary", "@Profile", FCM]
