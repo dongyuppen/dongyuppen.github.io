@@ -1,6 +1,6 @@
 ---
 title: "리프레시 토큰 로테이션과 재사용 탐지: 토큰이 탈취됐다고 가정하고 설계하기"
-date: 2026-12-06 00:27:00 +0900
+date: 2026-10-18 21:00:00 +0900
 description: "크루윙의 로테이션·Grace 캐시·Opaque 토큰 구조와 BestPay의 재사용 탐지·TOKEN_EXPIRED 분기 설계를 바탕으로 리프레시 토큰 설계의 핵심 판단들을 정리했습니다."
 categories: [기술 블로그, 인증·보안]
 tags: [JWT, Refresh Token, 인증, 토큰 로테이션, Spring Security]
