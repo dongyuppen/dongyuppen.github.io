@@ -1,7 +1,7 @@
 ---
 title: "어른사자들의 포토부스: 온라인 사진 출력 연동 서비스"
 date: 2026-07-16 15:00:00 +0900
-last_modified_at: 2026-12-08 11:00:00 +0900
+last_modified_at: 2026-12-08 13:00:00 +0900
 categories: [프로젝트, 동아리 프로젝트]
 tags: [Java, Spring Boot, AWS S3, File-Handling]
 mermaid: true
@@ -9,6 +9,18 @@ mermaid: true
 
 ## 💡 프로젝트 개요
 2026년 성년의 날을 기념하여 멋쟁이사자처럼 을지대-가천대 연합이 공동 운영한 오프라인 스냅 사진관 행사 지원 웹 서비스입니다. 촬영된 사진을 클라우드에 업로드하고, 참가자가 고유 QR 코드를 통해 본인의 사진을 스마트폰으로 다운로드할 수 있는 시스템을 구축했습니다.
+
+| 항목 | 내용 |
+| --- | --- |
+| 기간 | 2026.05 |
+| 형태 | 을지대·가천대 연합 행사 팀 프로젝트 |
+| 내 역할 | 백엔드 API 서버 전체 구현 |
+| 상태 | 행사 운영 후 종료 |
+
+## 🛠 사용 기술
+*   **Backend:** Java 21, Spring Boot 4, Spring Data JPA, ZXing(QR 생성)
+*   **Database / Storage:** MySQL, AWS S3
+*   **Frontend(팀원):** Next.js, Vercel
 
 ## 🏗 서비스 아키텍처
 
@@ -20,6 +32,28 @@ flowchart TB
     API["Spring Boot API"]
     API -->|"스트림 업로드"| S3[("AWS S3<br/>사진")]
     API -->|JPA| DB[("MySQL<br/>세션 · 사진 · 인화 주문")]
+```
+
+## 🗄 데이터베이스 설계
+
+촬영 한 번을 **세션**으로 보고, 인화 주문 정보(연락처·매수·주문 코드·상태)를 세션에 담았습니다.
+
+```mermaid
+erDiagram
+    BOOTH_SESSION ||--o{ PHOTO : "촬영"
+    BOOTH_SESSION {
+        bigint id PK
+        string sessionUuid
+        string shortCode
+        string phoneNumber
+        string printStatus
+        int printCopies
+    }
+    PHOTO {
+        bigint id PK
+        string imageUrl
+        int printCount
+    }
 ```
 
 ## 🔀 플로우차트
@@ -35,15 +69,40 @@ flowchart TD
     E --> H["관리자가 주문 상태 변경"]
 ```
 
-## 📌 핵심 기여도
-*   사전 방문자 등록, 관리자용 접수 현황 조회 등 행사 운영에 필요한 백엔드 라우팅 및 API 서버 구축
-*   Java `MultipartFile` 인터페이스를 활용한 다중 이미지 파일 업로드 로직 구현
-*   AWS S3 버킷 권한 설정을 통한 정적 이미지 스토리지 연동 및 파일 URL 반환 기능 개발
+## ⚙️ API 및 핵심 기능
 
-## 🔥 트러블슈팅 및 회고
+### 주요 API
+
+| API | 설명 |
+| --- | --- |
+| `POST /api/v1/booth/auth` | 관리자 비밀번호로 촬영 세션 발급 |
+| `POST /api/v1/booth/photos` | 촬영 사진 업로드(S3) |
+| `POST /api/v1/booth/photos/print` | 인화 주문, 5자리 주문 코드 발급 |
+| `GET /api/v1/booth/qr/{sessionUuid}` | 결과 페이지 QR 이미지 |
+| `GET /api/v1/booth/photos/{sessionUuid}` | 전체 사진 조회 (`/selected`는 선택본) |
+| `GET /api/v1/admin/orders` | 인화 주문 현황 |
+| `PATCH /api/v1/admin/orders/{shortCode}/status` | 주문 상태 변경 |
+| `GET /api/v1/admin/photos/all` · `/printed` | 원본 전체 · 최종 인쇄 선택본 |
+
+### 핵심 기능
+*   부스 인증, 인화 주문, 관리자용 주문 현황 조회·상태 변경 API 구축
+*   Java `MultipartFile` 인터페이스를 활용한 다중 이미지 파일 업로드 로직 구현
+*   AWS S3 연동 및 파일 URL 반환, QR 코드 생성
+
+## 🔥 트러블슈팅 및 개선
 **1. 고해상도 다중 이미지 업로드 시 메모리 초과(OOM) 방지**
 *   **문제:** 부스 관리자가 고해상도 스냅 사진 원본 파일 4~5장을 한 번에 업로드할 때, Spring Boot 내장 톰캣의 업로드 용량 제한에 걸리거나 서버 메모리가 급증하는 문제 발생.
 *   **해결:** 
     1. `application.yml` 파일에서 `spring.servlet.multipart.max-file-size` 및 `max-request-size` 속성을 행사 환경에 맞게 50MB 상향 조정.
     2. 파일을 서버 메모리나 로컬 디스크에 쌓아두지 않고, InputStream을 통해 AWS S3로 다이렉트 스트리밍 업로드(Direct Stream Upload) 되도록 로직을 수정함.
 *   **결과:** 서버 부하를 최소화하여 200팀 이상의 사진 데이터를 안정적으로 처리하고 원활한 다운로드 환경을 제공함.
+
+**2. 원본과 인화 선택본이 섞이는 조회**
+*   **해결:** 참여자가 최종으로 고른 사진과 전체 원본을 조회하는 API를 나눠, 인화 담당자와 참여자가 각각 필요한 목록만 받게 했습니다.
+
+**3. 컨트롤러마다 흩어진 CORS 설정**
+*   **해결:** 컨트롤러에 임시로 붙인 `@CrossOrigin(origins = "*")`을 지우고, 허용 출처를 지정한 전역 설정 하나로 모았습니다.
+
+## 🚀 배포 및 코드
+*   **배포:** 행사 때 프론트엔드는 Vercel, API는 별도 도메인의 서버로 운영했고, 행사 후 서버 운영을 종료했습니다.
+*   **코드:** 백엔드는 비공개 저장소입니다. [프론트엔드 저장소(팀원 작업)](https://github.com/Coming-of-Age-Day-Photo-Booth/FE)
