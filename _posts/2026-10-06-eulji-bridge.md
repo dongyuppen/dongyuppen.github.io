@@ -1,9 +1,10 @@
 ---
 title: "을지브릿지(Eulji Bridge): 24명 규모 단체 프로젝트 총괄"
 date: 2026-10-06 15:00:00 +0900
-last_modified_at: 2026-11-02 18:00:00 +0900
+last_modified_at: 2026-12-08 11:00:00 +0900
 categories: [프로젝트, 동아리 프로젝트]
 tags: [프로젝트관리, 기획, Spring Boot, MySQL, Next.js, 협업]
+mermaid: true
 ---
 
 ## 💡 프로젝트 개요
@@ -52,6 +53,35 @@ tags: [프로젝트관리, 기획, Spring Boot, MySQL, Next.js, 협업]
 - **App:** React Native(Expo) — 확장 단계로 보류
 - **Infra:** AWS S3, SES, FCM, GitHub Actions
 - **브랜치 전략:** `main`(배포) ← `develop`(통합) ← `feature/{기능ID}-{요약}`
+
+## 🏗 서비스 아키텍처 (설계)
+
+**설계 기준의 목표 구조입니다.** 저장소는 아직 뼈대 단계라 전부 점선으로 표시했습니다.
+
+```mermaid
+flowchart TB
+    WEB["웹 · 백오피스<br/>Next.js"]:::planned -.->|REST| API
+    API["Spring Boot API<br/>인증 · 커뮤니티 · 멘토링 · 채용 · 알림 등"]:::planned
+    API -.-> DB[("MySQL 8.0")]:::planned
+    API -.-> R[("Redis<br/>세션 · 인증코드 · 알림 큐")]:::planned
+    API -.-> S3[("S3")]:::planned
+    API -.-> MSG["SES · FCM"]:::planned
+    classDef planned stroke-dasharray: 5 5
+```
+
+## 🔀 플로우차트
+
+### 협업 흐름
+
+```mermaid
+flowchart TD
+    A["기능명세 마스터"] --> B["백엔드 · 프론트엔드 · 디자인 명세"]
+    A --> C["API 계약 문서"]
+    B --> D["feature/기능ID-요약 브랜치"]
+    C --> D
+    D -->|PR| E["develop (통합)"]
+    E --> F["main (배포)"]
+```
 
 ## 📈 이 프로젝트를 통해 배운 것
 - 개발자로서의 기여와 **프로젝트를 굴러가게 만드는 기여는 다른 종류의 일**이라는 것을 경험했습니다. 24명 규모에서는 코드 한 줄보다 "이 기능의 담당자가 누구인지 문서에 적혀 있는가"가 일정에 더 큰 영향을 줍니다.
