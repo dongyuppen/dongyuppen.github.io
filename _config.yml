@@ -28,10 +28,6 @@ url: "https://dongyuppen.github.io"
 github:
   username: dongyuppen # change to your GitHub username
 
-# twitter 계정이 없어 twitter:site 메타 태그를 만들지 않는다
-twitter:
-  username:
-
 social:
   # Change to your full name.
   # It will be displayed as the default author of the posts and the copyright owner in the Footer
