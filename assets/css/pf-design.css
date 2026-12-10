@@ -729,7 +729,9 @@ div[class^="language-"] {
 .table-wrapper {
   border-radius: 14px;
   border: 1px solid var(--tb-border-color);
-  overflow: hidden;
+  /* hidden이면 넓은 표가 잘리기만 하므로 가로 스크롤을 허용 */
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 .content table {
   margin: 0;
