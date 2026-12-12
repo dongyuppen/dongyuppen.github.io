@@ -33,9 +33,9 @@ order: 5
 ## 🛠 Tech Stack
 
 ### Backend & Database
-- **Language & Framework:** Java(17/21), Spring Boot(3.x/4.x), Spring Data JPA, Spring Security, Flyway, NodeJS, GraphQL
+- **Language & Framework:** Java(17/21), Spring Boot(3.x/4.x), Spring Data JPA, Spring Security, Flyway
 - **실시간 통신:** STOMP over WebSocket
-- **Database:** MySQL, Redis, Oracle, PostgreSQL, MongoDB
+- **Database:** MySQL, Redis
 
 ### Infrastructure & DevOps
 - **Cloud:** AWS (EC2, RDS, ElastiCache, ALB, Route 53, ACM, S3, SES, CloudWatch, SNS)
