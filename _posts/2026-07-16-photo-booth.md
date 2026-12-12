@@ -2,7 +2,7 @@
 title: "Lionism(라이온이즘): 성년의 날 포토부스 온라인 사진 출력 서비스"
 description: "을지대·가천대 연합 성년의 날 포토부스 행사에서 촬영한 사진을 S3에 올리고, 참가자가 QR 코드로 내려받거나 인화를 주문하게 한 Lionism(라이온이즘)의 백엔드 API입니다."
 date: 2026-07-16 15:00:00 +0900
-last_modified_at: 2026-12-10 13:00:00 +0900
+last_modified_at: 2026-12-12 18:19:05 +0900
 categories: [프로젝트, 동아리 프로젝트]
 tags: [Java, Spring Boot, AWS S3, File-Handling]
 mermaid: true
@@ -21,7 +21,6 @@ mermaid: true
 ## 🛠 사용 기술
 *   **Backend:** Java 21, Spring Boot 4, Spring Data JPA, ZXing(QR 생성)
 *   **Database / Storage:** MySQL, AWS S3
-*   **Frontend(팀원):** Next.js, Vercel
 
 ## 🏗 서비스 아키텍처
 

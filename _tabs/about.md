@@ -44,7 +44,7 @@ order: 5
 - **Version Control:** Git, GitHub
 
 ### Auth & 외부 연동
-- JWT(로테이션·재사용 탐지), OAuth2(Google/Kakao/Apple), RevenueCat(구독), FCM(푸시 알림), 카카오 알림톡, 외부 Open API 연동
+- JWT(로테이션·재사용 탐지), OAuth2(Google/Kakao/Apple), RevenueCat(구독), FCM(푸시 알림), 외부 Open API 연동
 - 다국어(i18n) 응답 설계 — `Accept-Language` 해석, 언어별 리소스 분리
 
 ---
