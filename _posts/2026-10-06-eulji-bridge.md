@@ -2,9 +2,9 @@
 title: "을지브릿지(Eulji Bridge): 24명 규모 단체 프로젝트 총괄"
 description: "재학·휴학·졸업생을 잇는 을지대 통합 커뮤니티를 24명이 함께 만드는 프로젝트에서, 총괄로서 문서 체계·기능명세·API 계약·담당 영역 배정을 정리한 기록입니다."
 date: 2026-10-06 15:00:00 +0900
-last_modified_at: 2026-12-08 13:00:00 +0900
+last_modified_at: 2026-12-12 18:19:05 +0900
 categories: [프로젝트, 동아리 프로젝트]
-tags: [프로젝트관리, 기획, Spring Boot, MySQL, Next.js, 협업]
+tags: [프로젝트관리, 기획, 협업]
 mermaid: true
 ---
 
@@ -53,13 +53,9 @@ mermaid: true
 ### 5) 역할 경계 정의
 - 조직·역할명세에 **팀장의 초기 개발환경 세팅 책임**을 명시했습니다. 24명이 각자 환경을 세팅하면 환경 차이로 인한 문제가 반드시 발생하므로, 팀장이 초기 세팅을 하고 팀원은 clone 후 작업하며 **환경 설정 변경은 팀장이 PR로 반영**하는 흐름을 규칙으로 정했습니다.
 
-## 🛠 프로젝트 기술 스택
-팀이 사용하는 스택입니다. (백엔드 구현은 BE 팀장과 팀원이 담당)
+## 🛠 기술 스택
+아직 구현 코드가 없는 설계 단계라, 구현한 기술 스택은 적지 않습니다. 구현하면 그때 추가합니다.
 
-- **Backend:** Java 17(LTS), Spring Boot 3, Spring Data JPA, Flyway, MySQL 8.0, Redis, Spring Security(JWT)
-- **Frontend:** React, Next.js (반응형 웹 · 백오피스)
-- **App:** React Native(Expo) — 확장 단계로 보류
-- **Infra:** AWS S3, SES, FCM, GitHub Actions
 - **브랜치 전략:** `main`(배포) ← `develop`(통합) ← `feature/{기능ID}-{요약}`
 
 ## 🏗 서비스 아키텍처 (설계)

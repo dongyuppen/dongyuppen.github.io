@@ -2,7 +2,7 @@
 title: "시장통: 성남시 전통시장 가게 추천 챗봇 서비스"
 description: "성남시 전통시장 가게를 취향과 목적에 맞춰 추천해 주는 반응형 챗봇 서비스로, 멋쟁이사자처럼 13기 중앙해커톤 출품작입니다. 시장·가게 API를 담당했습니다."
 date: 2026-07-17 15:00:00 +0900
-last_modified_at: 2026-12-08 13:00:00 +0900
+last_modified_at: 2026-12-12 18:19:05 +0900
 categories: [프로젝트, 동아리 프로젝트]
 tags: [Java, Spring Boot, Chatbot, Hackathon]
 mermaid: true
@@ -20,7 +20,6 @@ mermaid: true
 
 ## 🛠 사용 기술
 *   **Backend:** Java, Spring Boot 3.5, Spring Data JPA
-*   **AI(팀원 중심):** Spring AI, LangChain4j, OpenAI
 *   **Database:** MySQL
 
 ## 🏗 서비스 아키텍처
