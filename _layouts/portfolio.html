@@ -77,13 +77,16 @@
           <article class="pfh-project" id="{{ pr.id }}" data-project="{{ pr.id }}">
             <div class="pfh-shot">
               {%- if pr.images %}
-              <div class="pfh-phones">
+              <div class="pfh-phones{% if pr.image_shape == 'square' %} is-square{% endif %}">
                 {%- for img in pr.images %}
-                <img src="{{ img.src | relative_url }}" alt="{{ img.alt }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy">
+                <a href="{{ img.src | relative_url }}" target="_blank" rel="noopener" aria-label="{{ img.alt }} 크게 보기">
+                  <img src="{{ img.src | relative_url }}" alt="{{ img.alt }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy">
+                </a>
                 {%- endfor %}
               </div>
               <p class="pfh-note">{{ pr.image_note }}</p>
-              {%- else %}
+              {%- endif %}
+              {%- if pr.flow %}
               <ol class="pfh-flow" aria-label="구조 요약">
                 {%- for step in pr.flow %}
                 <li>{% for node in step %}<span>{{ node }}</span>{% endfor %}</li>
