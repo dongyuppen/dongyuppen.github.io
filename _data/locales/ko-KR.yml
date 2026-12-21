@@ -1,0 +1,4 @@
+# 테마의 ko-KR 문구 중 바꿀 것만 적는다(나머지는 테마 것이 그대로 쓰인다).
+tabs:
+  home: 포트폴리오
+  "tech blog": Tech Blog

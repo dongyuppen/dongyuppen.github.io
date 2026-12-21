@@ -1,0 +1,192 @@
+---
+---
+<!doctype html>
+{%- assign p = site.data.portfolio -%}
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {% seo title=false %}
+  <meta property="og:image" content="{{ site.social_preview_image | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>{{ site.title }}</title>
+  {% include favicons.html %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="{{ '/assets/css/pf-design.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="{{ '/assets/css/pf-home.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script src="{{ '/assets/js/dist/theme.min.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/pf-theme.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script src="{{ '/assets/js/pf-home.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  <script src="{{ '/assets/js/pf-visits.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-goatcounter-id="{{ site.analytics.goatcounter.id }}" defer></script>
+  {%- if jekyll.environment == 'production' and site.analytics.goatcounter.id %}
+  {% include analytics/goatcounter.html %}
+  {%- endif %}
+</head>
+<body class="pfh">
+  <a class="pfh-skip" href="#main">본문 바로가기</a>
+  <header class="pfh-bar">
+    <div class="pfh-wrap">
+      <a class="pfh-name" href="#main">{{ p.intro.name }}</a>
+      <nav aria-label="주 메뉴">
+        <a href="#projects">프로젝트</a>
+        <a href="#areas">역량</a>
+        <a href="#history">소개</a>
+        <a href="#contact">연락</a>
+        <a href="{{ '/tech-blog/' | relative_url }}">기술블로그</a>
+        <a href="https://github.com/{{ site.github.username }}" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <button type="button" class="pfh-mode" data-pf-mode hidden aria-label="밝게·어둡게 바꾸기">◐</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="pfh-wrap pfh-intro" aria-label="소개">
+      <div>
+        <p class="pfh-role">{{ p.intro.role }}</p>
+        <h1>{% for line in p.intro.headline %}<span>{{ line }}</span> {% endfor %}</h1>
+        <p class="pfh-lead">{{ p.intro.lead }}</p>
+      </div>
+      <dl class="pfh-facts">
+        {%- for f in p.facts %}
+        <div>
+          <dt>{{ f.label }}</dt>
+          <dd>{% if f.url %}<a href="{{ f.url }}">{{ f.value }}</a>{% else %}{{ f.value }}{% endif %}</dd>
+        </div>
+        {%- endfor %}
+      </dl>
+    </section>
+
+    <section class="pfh-wrap pfh-section" id="projects">
+      <div class="pfh-head">
+        <h2>프로젝트</h2>
+        <a href="{{ '/categories/프로젝트/' | relative_url }}">전체 프로젝트 보기</a>
+      </div>
+      <div class="pfh-viewer" data-pf-viewer>
+        <ul class="pfh-list" aria-label="프로젝트 고르기">
+          {%- for pr in p.projects %}
+          <li>
+            <a href="#{{ pr.id }}" data-pick="{{ pr.id }}">
+              <strong>{{ pr.name }}</strong>
+              <span>{{ pr.kind }}</span>
+            </a>
+          </li>
+          {%- endfor %}
+        </ul>
+        <div class="pfh-stage">
+          {%- for pr in p.projects %}
+          <article class="pfh-project" id="{{ pr.id }}" data-project="{{ pr.id }}">
+            <div class="pfh-shot">
+              {%- if pr.images %}
+              <div class="pfh-phones">
+                {%- for img in pr.images %}
+                <img src="{{ img.src | relative_url }}" alt="{{ img.alt }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy">
+                {%- endfor %}
+              </div>
+              <p class="pfh-note">{{ pr.image_note }}</p>
+              {%- else %}
+              <ol class="pfh-flow" aria-label="구조 요약">
+                {%- for step in pr.flow %}
+                <li>{% for node in step %}<span>{{ node }}</span>{% endfor %}</li>
+                {%- endfor %}
+              </ol>
+              {%- endif %}
+            </div>
+            <h3>{{ pr.name }}</h3>
+            <p class="pfh-when">{{ pr.period }}, {{ pr.status }}</p>
+            <p>{{ pr.summary }}</p>
+            <p class="pfh-my"><strong>내 역할</strong> {{ pr.role }}</p>
+            <ul class="pfh-points">
+              {%- for pt in pr.points %}
+              <li>{{ pt }}</li>
+              {%- endfor %}
+            </ul>
+            <ul class="pfh-stack" aria-label="사용 기술">
+              {%- for s in pr.stack %}
+              <li>{{ s }}</li>
+              {%- endfor %}
+            </ul>
+            <p class="pfh-links">
+              <a class="pfh-main-link" href="{{ pr.post | relative_url }}">{{ pr.name }} 자세히 보기</a>
+              {%- for l in pr.links %}
+              <a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>
+              {%- endfor %}
+            </p>
+          </article>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="pfh-wrap pfh-section" id="areas">
+      <div class="pfh-head">
+        <h2>역량과 근거</h2>
+        <a href="{{ '/tech-blog/' | relative_url }}">기술 글 전체 보기</a>
+      </div>
+      {%- for a in p.areas %}
+      <div class="pfh-row">
+        <h3>{{ a.title }}</h3>
+        <div>
+          <p>{{ a.text }}</p>
+          <ul class="pfh-posts">
+            {%- for slug in a.posts %}
+            {%- assign post = site.posts | where: "slug", slug | first %}
+            <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </div>
+      {%- endfor %}
+    </section>
+
+    <section class="pfh-wrap pfh-section" id="skills">
+      <div class="pfh-head"><h2>직접 구현해 본 기술</h2></div>
+      {%- for s in p.skills %}
+      <div class="pfh-row">
+        <h3>{{ s.label }}</h3>
+        <p>{{ s.items }}</p>
+      </div>
+      {%- endfor %}
+      <div class="pfh-row">
+        <h3>개발 방식</h3>
+        <p>{{ p.method }}</p>
+      </div>
+    </section>
+
+    <section class="pfh-wrap pfh-section" id="history">
+      <div class="pfh-head">
+        <h2>학력과 활동</h2>
+        <a href="{{ '/about/' | relative_url }}">자세한 소개 보기</a>
+      </div>
+      {%- for h in p.history %}
+      <div class="pfh-row">
+        <p class="pfh-when">{{ h.period }}</p>
+        <div>
+          <h3>{% if h.url %}<a href="{{ h.url | relative_url }}">{{ h.title }}</a>{% else %}{{ h.title }}{% endif %}</h3>
+          <p>{{ h.text }}</p>
+        </div>
+      </div>
+      {%- endfor %}
+      <div class="pfh-row">
+        <p class="pfh-when">자격증</p>
+        <p>{{ p.certs | join: ", " }}</p>
+      </div>
+    </section>
+
+    <section class="pfh-wrap pfh-section pfh-contact" id="contact">
+      <div class="pfh-head"><h2>연락</h2></div>
+      <p>백엔드 개발 채용 제안과 프로젝트 질문은 메일로 받습니다.</p>
+      <p class="pfh-links">
+        <a class="pfh-main-link" href="mailto:{{ site.social.email }}">{{ site.social.email }}</a>
+        <a href="https://github.com/{{ site.github.username }}" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/dongyup-kim" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://app.notion.com/p/420e77eb812681e78c67d76770c2c7cc" target="_blank" rel="noopener">Notion 포트폴리오</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="pfh-wrap pfh-footer" aria-label="Site Info">
+    <p>© {{ site.time | date: "%Y" }} {{ p.intro.name }}</p>
+    <div data-pf-colors></div>
+  </footer>
+</body>
+</html>
