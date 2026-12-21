@@ -28,7 +28,8 @@
 
   function build() {
     var bottom = document.querySelector("#sidebar .sidebar-bottom");
-    if (!bottom || document.querySelector(".pf-colors")) return;
+    var slot = document.querySelector("[data-pf-colors]");
+    if ((!bottom && !slot) || document.querySelector(".pf-colors")) return;
     var current = root.getAttribute("data-pf-color");
     var group = document.createElement("fieldset");
     group.className = "pf-colors";
@@ -58,7 +59,8 @@
       group.appendChild(label);
     });
 
-    bottom.parentNode.insertBefore(group, bottom);
+    if (slot) slot.appendChild(group);
+    else bottom.parentNode.insertBefore(group, bottom);
   }
 
   apply(read());
