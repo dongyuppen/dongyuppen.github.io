@@ -12,7 +12,7 @@ facts:
   - label: 주력 기술
     value: Java, Spring Boot, JPA, MySQL, Redis, AWS
   - label: 학력
-    value: 을지대학교 의료IT학과, 2027.02 졸업예정
+    value: 을지대학교 의료IT학과, 2027.02 졸업예정 (학점 4.22/4.5)
   - label: 도메인
     value: HIS(병원정보시스템)·헬스케어
   - label: 이메일
