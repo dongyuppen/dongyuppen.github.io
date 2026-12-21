@@ -72,6 +72,21 @@ projects:
     links:
       - label: 코드 발췌
         url: https://github.com/dongyuppen/eulgpt-eis-api-samples
+    image_shape: square
+    images:
+      - src: /assets/img/projects/eulgpt-intro.jpg
+        alt: 을지피티 소개 카드. 학사일정부터 수강정보까지 검색 없이 확인
+        width: 900
+        height: 900
+      - src: /assets/img/projects/eulgpt-home.jpg
+        alt: 을지피티 서비스 첫 화면
+        width: 900
+        height: 900
+      - src: /assets/img/projects/eulgpt-chat.jpg
+        alt: 을지피티 챗봇이 1학기 강의 추천에 답한 화면
+        width: 900
+        height: 900
+    image_note: 을지피티 팀이 2026.02 학교 공지에 올린 서비스 소개 카드입니다. 제가 맡은 부분은 아래 그림의 EIS 연동 API입니다.
     flow:
       - [챗봇]
       - [EIS 연동 API (FastAPI)]

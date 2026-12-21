@@ -78,7 +78,11 @@ body.pfh {
 .pfh-my strong { margin-right: 8px; }
 .pfh-shot { background: var(--pf-tint); border-radius: 14px; padding: 24px; }
 .pfh-phones { display: flex; justify-content: center; gap: 16px; }
-.pfh-phones img { width: min(30%, 210px); border-radius: 14px; background: #000; }
+.pfh-phones a { width: min(30%, 210px); border-radius: 14px; }
+.pfh-phones img { width: 100%; border-radius: 14px; background: #000; }
+.pfh-phones.is-square a { width: min(32%, 250px); }
+.pfh-phones.is-square img { background: #fff; }
+.pfh-note + .pfh-flow { margin-top: 18px !important; }
 .pfh-note { margin-top: 12px !important; font-size: 13px; color: var(--pf-ink-soft); text-align: center; }
 .pfh-flow { display: flex; align-items: stretch; justify-content: center; gap: 28px; }
 .pfh-flow li { position: relative; flex: 1; display: grid; align-content: center; gap: 8px; }
@@ -119,7 +123,8 @@ body.pfh {
   html { scroll-padding-top: 110px; }
   .pfh-project, .pfh-shot { padding: 16px; }
   .pfh-phones { gap: 8px; }
-  .pfh-phones img { width: 31%; border-radius: 8px; }
+  .pfh-phones a, .pfh-phones.is-square a { width: 31%; }
+  .pfh-phones img { border-radius: 8px; }
   .pfh-flow { flex-direction: column; gap: 20px; }
   .pfh-flow li + li::before {
     left: calc(50% - 5px); top: -14px;
