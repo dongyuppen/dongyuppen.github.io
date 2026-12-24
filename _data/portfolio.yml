@@ -12,7 +12,7 @@ facts:
   - label: 주력 기술
     value: Java, Spring Boot, JPA, MySQL, Redis, AWS
   - label: 학력
-    value: 을지대학교 의료IT학과, 2027.02 졸업예정 (학점 4.22/4.5)
+    value: 을지대학교 의료IT학과, 2027.02 졸업예정 (학점 4.26/4.5)
   - label: 도메인
     value: HIS(병원정보시스템)·헬스케어
   - label: 이메일
@@ -251,7 +251,7 @@ method: 개발에는 주로 Claude Code를 씁니다. 만들어진 코드는 그
 history:
   - period: 2025.03 ~ 2027.02 예정
     title: 을지대학교 의료IT학과
-    text: 편입, 학점 4.22/4.5
+    text: 편입, 학점 4.26/4.5
   - period: 2020.03 ~ 2025.02
     title: 명지전문대학 소프트웨어콘텐츠과
     text: 졸업, 학점 4.21/4.5
