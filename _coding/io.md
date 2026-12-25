@@ -3,8 +3,8 @@ title: 입출력과 사칙연산
 order: 1
 description: 출력에서 특수문자를 다루는 법, 같은 입력을 수와 문자열로 다르게 계산하는 법
 problems:
-  - { id: 25083, name: "새싹" }
-  - { id: 31403, name: "A + B - C" }
+  - { id: 25083, name: "새싹", tier: "Bronze V" }
+  - { id: 31403, name: "A + B - C", tier: "Bronze IV" }
 ---
 
 [← 코딩테스트 전체 목록](/coding-test/)
@@ -15,9 +15,18 @@ problems:
 
 ## 25083 새싹 {#boj-25083}
 
-[백준 25083번 문제 보기](https://www.acmicpc.net/problem/25083) · Java 11 · 2026.12.23 해결
+<span class="pf-tier">Bronze V</span> · [백준 25083번 문제 보기](https://www.acmicpc.net/problem/25083) · Java 11 · 2026.12.23 해결
 
 **문제** 정해진 모양의 새싹 그림을 그대로 출력합니다. 입력은 없습니다.
+
+<div class="pf-io">
+<div><p>출력</p><pre>         ,r'"7
+r`-_   ,'  ,/
+ \. ". L_r'
+   `~\/
+      |
+      |</pre></div>
+</div>
 
 **풀이** 그림을 한 줄씩 `println`으로 출력합니다. 핵심은 자바 문자열에서 특별한 뜻을 가진 문자를 **이스케이프**하는 것입니다.
 
@@ -45,9 +54,17 @@ public class Main {
 
 ## 31403 A + B - C {#boj-31403}
 
-[백준 31403번 문제 보기](https://www.acmicpc.net/problem/31403) · Java 11 · 2026.12.24 해결
+<span class="pf-tier">Bronze IV</span> · [백준 31403번 문제 보기](https://www.acmicpc.net/problem/31403) · Java 11 · 2026.12.24 해결
 
 **문제** 세 정수를 받아, 먼저 수로 `A + B - C`를 계산하고, 다음으로 A와 B를 **문자열처럼 이어 붙인 값**에서 C를 뺀 결과를 출력합니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>12
+5
+2</pre></div>
+<div><p>출력 예시</p><pre>15
+123</pre></div>
+</div>
 
 **풀이** 입력을 문자열로 먼저 받아 두면 두 계산을 모두 할 수 있습니다. 정수로 바꾼 값은 첫 번째 계산에, 바꾸기 전 문자열은 두 번째 계산에 씁니다.
 

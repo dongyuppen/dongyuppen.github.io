@@ -3,15 +3,15 @@ title: 반복문
 order: 3
 description: 반복 횟수가 정해진 경우와 입력이 끝날 때까지 도는 경우, 출력 모아 두기
 problems:
-  - { id: 2739, name: "구구단" }
-  - { id: 10950, name: "A+B - 3" }
-  - { id: 2741, name: "N 찍기" }
-  - { id: 2438, name: "별 찍기 - 1" }
-  - { id: 10951, name: "A+B - 4" }
-  - { id: 10952, name: "A+B - 5" }
-  - { id: 25314, name: "코딩은 체육과목 입니다" }
-  - { id: 25304, name: "영수증" }
-  - { id: 2439, name: "별 찍기 - 2" }
+  - { id: 2739, name: "구구단", tier: "Bronze V" }
+  - { id: 10950, name: "A+B - 3", tier: "Bronze V" }
+  - { id: 2741, name: "N 찍기", tier: "Bronze V" }
+  - { id: 2438, name: "별 찍기 - 1", tier: "Bronze V" }
+  - { id: 10951, name: "A+B - 4", tier: "Bronze V" }
+  - { id: 10952, name: "A+B - 5", tier: "Bronze V" }
+  - { id: 25314, name: "코딩은 체육과목 입니다", tier: "Bronze V" }
+  - { id: 25304, name: "영수증", tier: "Bronze IV" }
+  - { id: 2439, name: "별 찍기 - 2", tier: "Bronze IV" }
 ---
 
 [← 코딩테스트 전체 목록](/coding-test/)
@@ -22,9 +22,22 @@ problems:
 
 ## 2739 구구단 {#boj-2739}
 
-[백준 2739번 문제 보기](https://www.acmicpc.net/problem/2739) · Java 11 · 2025.09.06 해결
+<span class="pf-tier">Bronze V</span> · [백준 2739번 문제 보기](https://www.acmicpc.net/problem/2739) · Java 11 · 2025.09.06 해결
 
 **문제** N을 받아 N단을 `N * i = 결과` 형식으로 1부터 9까지 출력합니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>7</pre></div>
+<div><p>출력 예시</p><pre>7 * 1 = 7
+7 * 2 = 14
+7 * 3 = 21
+7 * 4 = 28
+7 * 5 = 35
+7 * 6 = 42
+7 * 7 = 49
+7 * 8 = 56
+7 * 9 = 63</pre></div>
+</div>
 
 **풀이** `for`문으로 1부터 9까지 돌며 문자열을 이어 붙여 출력합니다.
 
@@ -57,9 +70,17 @@ public class Main {
 
 ## 10950 A+B - 3 {#boj-10950}
 
-[백준 10950번 문제 보기](https://www.acmicpc.net/problem/10950) · Java 11 · 2025.09.06 해결
+<span class="pf-tier">Bronze V</span> · [백준 10950번 문제 보기](https://www.acmicpc.net/problem/10950) · Java 11 · 2025.09.06 해결
 
 **문제** 첫 줄에 테스트 케이스 수 T가 주어지고, 이어지는 T줄의 두 수 합을 각각 출력합니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>2
+4 5
+7 8</pre></div>
+<div><p>출력 예시</p><pre>9
+15</pre></div>
+</div>
 
 **풀이** T번 반복하면서 두 수를 읽고 바로 합을 출력합니다.
 
@@ -89,9 +110,17 @@ public class Main {
 
 ## 2741 N 찍기 {#boj-2741}
 
-[백준 2741번 문제 보기](https://www.acmicpc.net/problem/2741) · Java 11 · 2026.12.22 해결
+<span class="pf-tier">Bronze V</span> · [백준 2741번 문제 보기](https://www.acmicpc.net/problem/2741) · Java 11 · 2026.12.22 해결
 
 **문제** N(100,000 이하의 자연수)을 받아 1부터 N까지 한 줄에 하나씩 출력합니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>4</pre></div>
+<div><p>출력 예시</p><pre>1
+2
+3
+4</pre></div>
+</div>
 
 **풀이** `BufferedReader`로 N을 읽고 `for`문으로 출력합니다.
 
@@ -122,9 +151,17 @@ public class Main {
 
 ## 2438 별 찍기 - 1 {#boj-2438}
 
-[백준 2438번 문제 보기](https://www.acmicpc.net/problem/2438) · Java 11 · 2026.12.22 해결
+<span class="pf-tier">Bronze V</span> · [백준 2438번 문제 보기](https://www.acmicpc.net/problem/2438) · Java 11 · 2026.12.22 해결
 
 **문제** N을 받아 첫 줄에 별 1개, 둘째 줄에 2개, …, N번째 줄에 N개를 왼쪽 정렬로 출력합니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>4</pre></div>
+<div><p>출력 예시</p><pre>*
+**
+***
+****</pre></div>
+</div>
 
 **풀이** 이중 `for`문을 씁니다. 바깥 반복은 줄 번호, 안쪽 반복은 그 줄의 별 개수입니다.
 
@@ -160,9 +197,16 @@ public class Main {
 
 ## 10951 A+B - 4 {#boj-10951}
 
-[백준 10951번 문제 보기](https://www.acmicpc.net/problem/10951) · Java 11 · 2026.12.22 해결
+<span class="pf-tier">Bronze V</span> · [백준 10951번 문제 보기](https://www.acmicpc.net/problem/10951) · Java 11 · 2026.12.22 해결
 
 **문제** 한 줄에 두 수가 주어지며, **입력이 끝날 때까지** 각 줄의 합을 출력합니다. 테스트 케이스 수는 알려 주지 않습니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>4 5
+7 8</pre></div>
+<div><p>출력 예시</p><pre>9
+15</pre></div>
+</div>
 
 **풀이** `readLine()`은 더 읽을 줄이 없으면 `null`을 돌려줍니다. `null`이 나올 때까지 반복합니다.
 
@@ -195,9 +239,17 @@ public class Main {
 
 ## 10952 A+B - 5 {#boj-10952}
 
-[백준 10952번 문제 보기](https://www.acmicpc.net/problem/10952) · Java 11 · 2026.12.23 해결
+<span class="pf-tier">Bronze V</span> · [백준 10952번 문제 보기](https://www.acmicpc.net/problem/10952) · Java 11 · 2026.12.23 해결
 
 **문제** 한 줄에 두 수가 주어지며 `0 0`이 나오면 끝납니다. 그전까지 각 줄의 합을 출력합니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>4 5
+7 8
+0 0</pre></div>
+<div><p>출력 예시</p><pre>9
+15</pre></div>
+</div>
 
 **풀이** `while (true)`로 돌면서 `0 0`을 만나면 `break`합니다.
 
@@ -241,9 +293,14 @@ public class Main {
 
 ## 25314 코딩은 체육과목 입니다 {#boj-25314}
 
-[백준 25314번 문제 보기](https://www.acmicpc.net/problem/25314) · Java 11 · 2026.12.23 해결
+<span class="pf-tier">Bronze V</span> · [백준 25314번 문제 보기](https://www.acmicpc.net/problem/25314) · Java 11 · 2026.12.23 해결
 
 **문제** 4의 배수 N을 받아, N바이트 정수 자료형의 이름을 출력합니다. 4바이트마다 `long`이 하나씩 앞에 붙고 마지막은 `int`입니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>12</pre></div>
+<div><p>출력 예시</p><pre>long long long int</pre></div>
+</div>
 
 **풀이** `long `을 N/4번 붙인 뒤 `int`를 붙입니다.
 
@@ -277,9 +334,17 @@ public class Main {
 
 ## 25304 영수증 {#boj-25304}
 
-[백준 25304번 문제 보기](https://www.acmicpc.net/problem/25304) · Java 11 · 2026.12.24 해결
+<span class="pf-tier">Bronze IV</span> · [백준 25304번 문제 보기](https://www.acmicpc.net/problem/25304) · Java 11 · 2026.12.24 해결
 
 **문제** 영수증의 총액, 물건 종류 수, 각 물건의 가격과 개수를 받아, 계산한 합이 총액과 같으면 `Yes`, 다르면 `No`를 출력합니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>11000
+2
+3000 2
+5000 1</pre></div>
+<div><p>출력 예시</p><pre>Yes</pre></div>
+</div>
 
 **풀이** 물건을 하나씩 읽으며 `가격 × 개수`를 더한 뒤 총액과 비교합니다.
 
@@ -323,9 +388,17 @@ public class Main {
 
 ## 2439 별 찍기 - 2 {#boj-2439}
 
-[백준 2439번 문제 보기](https://www.acmicpc.net/problem/2439) · Java 11 · 2026.12.23 해결
+<span class="pf-tier">Bronze IV</span> · [백준 2439번 문제 보기](https://www.acmicpc.net/problem/2439) · Java 11 · 2026.12.23 해결
 
 **문제** 2438번과 같은 삼각형을 **오른쪽 정렬**로 출력합니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>4</pre></div>
+<div><p>출력 예시</p><pre>   *
+  **
+ ***
+****</pre></div>
+</div>
 
 **풀이** i번째 줄은 공백 `N - i`개 뒤에 별 `i`개입니다.
 

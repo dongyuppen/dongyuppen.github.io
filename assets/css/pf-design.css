@@ -804,3 +804,39 @@ footer {
   fill: var(--pf-ink-soft) !important;
   stroke: var(--pf-ink-soft) !important;
 }
+
+/* ---- 코딩테스트 난이도 (solved.ac 브론즈) ---- */
+.pf-tier {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: #9a5314;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+:root[data-bs-theme="dark"] .pf-tier { color: #e0a263; }
+
+/* ---- 코딩테스트 입출력 예시 ---- */
+.pf-io {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  align-items: start;
+  gap: 0.75rem;
+  margin: 0 0 1.4rem;
+}
+.pf-io p { margin: 0 0 0.3rem; font-size: 0.85rem; font-weight: 700; color: var(--pf-ink-soft); }
+.pf-io pre {
+  margin: 0;
+  padding: 0.7rem 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--pf-line);
+  border-radius: 12px;
+  background: var(--pf-code);
+  color: var(--pf-ink);
+  font-family: var(--pf-mono);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
