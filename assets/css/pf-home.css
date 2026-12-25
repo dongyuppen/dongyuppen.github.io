@@ -117,7 +117,8 @@ body.pfh {
 }
 @media (max-width: 560px) {
   .pfh-bar .pfh-wrap { flex-wrap: wrap; gap: 0 12px; padding-block: 8px; }
-  .pfh-bar nav { order: 3; width: 100%; margin-left: 0; gap: 16px; }
+  .pfh-bar nav { order: 3; width: 100%; max-width: 440px; margin-left: 0; gap: 6px; justify-content: space-between; }
+  .pfh-bar nav a { font-size: 13.5px; }
   .pfh-mode { margin-left: auto; }
   html { scroll-padding-top: 110px; }
   .pfh-project, .pfh-shot { padding: 16px; }
