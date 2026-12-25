@@ -8,13 +8,14 @@ problems:
   - { id: 11720, name: "숫자의 합", tier: "Bronze IV" }
   - { id: 1152, name: "단어의 개수", tier: "Bronze II" }
   - { id: 2675, name: "문자열 반복", tier: "Bronze II" }
+  - { id: 10809, name: "알파벳 찾기", tier: "Bronze II" }
 ---
 
 [← 코딩테스트 전체 목록](/coding-test/)
 
-다루는 내용: 문자와 아스키 코드의 관계, 단어 나누기, 문자 반복. 문제 5개를 정리했습니다.
+다루는 내용: 문자와 아스키 코드의 관계, 단어 나누기, 문자 반복. 문제 6개를 정리했습니다.
 
-[27866 문자와 문자열](#boj-27866) · [11654 아스키 코드](#boj-11654) · [11720 숫자의 합](#boj-11720) · [1152 단어의 개수](#boj-1152) · [2675 문자열 반복](#boj-2675)
+[27866 문자와 문자열](#boj-27866) · [11654 아스키 코드](#boj-11654) · [11720 숫자의 합](#boj-11720) · [1152 단어의 개수](#boj-1152) · [2675 문자열 반복](#boj-2675) · [10809 알파벳 찾기](#boj-10809)
 
 ## 27866 문자와 문자열 {#boj-27866}
 
@@ -224,3 +225,57 @@ public class Main {
 - 참고: `StringTokenizer`를 `import`했지만 이 코드에서는 쓰지 않습니다.
 
 **시간 복잡도** 만드는 결과 길이에 비례합니다. S의 길이를 L이라 하면 테스트 케이스당 O(R×L)입니다.
+
+## 10809 알파벳 찾기 {#boj-10809}
+
+<span class="pf-tier">Bronze II</span> · [백준 10809번 문제 보기](https://www.acmicpc.net/problem/10809) · Java 11 · 2026.12.25 해결
+
+**문제** 알파벳 소문자로 된 단어를 받아, a부터 z까지 각 글자가 처음 나오는 위치(0부터)를 공백으로 구분해 출력합니다. 단어에 없는 글자는 -1을 출력합니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>banana</pre></div>
+<div><p>출력 예시</p><pre>1 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1</pre></div>
+</div>
+
+**풀이** 길이 26인 배열을 -1로 채우고, 단어를 한 번 훑으면서 아직 -1인 칸에만 현재 위치를 적습니다.
+
+```java
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.Arrays;
+import java.util.StringTokenizer;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+    	//길이 26짜리 배열을 -1로 채워 둔 뒤, 문자열을 한 번만 훑으면서 아직 -1일 때만 현재 인덱스를 기록하면 중복 알파벳도 첫 등장 위치가 유지된다.
+    	BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        String s = br.readLine();
+
+        int[] pos = new int[26];
+        Arrays.fill(pos, -1);
+
+        for (int i = 0; i < s.length(); i++) {
+            int idx = s.charAt(i) - 'a'; // String형의 s를 활용하여 int형의 idx 인덱스 값을 저장.
+            if (pos[idx] == -1) {
+                pos[idx] = i;
+            }
+        }
+
+        StringBuilder sb = new StringBuilder();
+        for (int p : pos) {
+            sb.append(p).append(' ');
+        }
+        System.out.println(sb.toString().trim());
+    }
+}
+```
+
+**코드 설명**
+
+- `s.charAt(i) - 'a'`로 알파벳을 0부터 25까지의 인덱스로 바꿉니다.
+- `pos[idx] == -1`일 때만 기록하므로 같은 글자가 다시 나와도 첫 위치가 남습니다.
+- 26개 값을 `StringBuilder`에 공백과 함께 이어 붙이고, `trim()`으로 끝 공백을 없애 출력합니다.
+- 참고: `StringTokenizer`를 `import`했지만 이 코드에서는 쓰지 않습니다.
+
+**시간 복잡도** 단어 길이를 L이라 하면 O(L)입니다. 26칸을 채우고 출력하는 작업은 상수 시간입니다.
