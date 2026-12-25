@@ -3,11 +3,11 @@ title: 문자열
 order: 5
 description: 문자와 아스키 코드의 관계, 단어 나누기, 문자 반복
 problems:
-  - { id: 27866, name: "문자와 문자열" }
-  - { id: 11654, name: "아스키 코드" }
-  - { id: 11720, name: "숫자의 합" }
-  - { id: 1152, name: "단어의 개수" }
-  - { id: 2675, name: "문자열 반복" }
+  - { id: 27866, name: "문자와 문자열", tier: "Bronze V" }
+  - { id: 11654, name: "아스키 코드", tier: "Bronze V" }
+  - { id: 11720, name: "숫자의 합", tier: "Bronze IV" }
+  - { id: 1152, name: "단어의 개수", tier: "Bronze II" }
+  - { id: 2675, name: "문자열 반복", tier: "Bronze II" }
 ---
 
 [← 코딩테스트 전체 목록](/coding-test/)
@@ -18,9 +18,15 @@ problems:
 
 ## 27866 문자와 문자열 {#boj-27866}
 
-[백준 27866번 문제 보기](https://www.acmicpc.net/problem/27866) · Java 11 · 2026.12.23 해결
+<span class="pf-tier">Bronze V</span> · [백준 27866번 문제 보기](https://www.acmicpc.net/problem/27866) · Java 11 · 2026.12.23 해결
 
 **문제** 단어 S와 정수 i를 받아 S의 i번째 글자를 출력합니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>Backend
+4</pre></div>
+<div><p>출력 예시</p><pre>k</pre></div>
+</div>
 
 **풀이** `charAt`으로 해당 위치의 문자를 꺼냅니다.
 
@@ -48,9 +54,14 @@ public class Main {
 
 ## 11654 아스키 코드 {#boj-11654}
 
-[백준 11654번 문제 보기](https://www.acmicpc.net/problem/11654) · Java 11 · 2026.12.23 해결
+<span class="pf-tier">Bronze V</span> · [백준 11654번 문제 보기](https://www.acmicpc.net/problem/11654) · Java 11 · 2026.12.23 해결
 
 **문제** 알파벳이나 숫자 한 글자를 받아 그 아스키 코드 값을 출력합니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>a</pre></div>
+<div><p>출력 예시</p><pre>97</pre></div>
+</div>
 
 **풀이** `char`는 내부적으로 정수라서, `int` 변수에 담으면 코드 값이 됩니다.
 
@@ -84,9 +95,15 @@ public class Main {
 
 ## 11720 숫자의 합 {#boj-11720}
 
-[백준 11720번 문제 보기](https://www.acmicpc.net/problem/11720) · Java 11 · 2026.12.23 해결
+<span class="pf-tier">Bronze IV</span> · [백준 11720번 문제 보기](https://www.acmicpc.net/problem/11720) · Java 11 · 2026.12.23 해결
 
 **문제** N개의 숫자가 공백 없이 한 줄로 주어질 때, 각 자리 숫자의 합을 출력합니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>4
+8072</pre></div>
+<div><p>출력 예시</p><pre>17</pre></div>
+</div>
 
 **풀이** 문자열을 바이트 배열로 바꿔 한 글자씩 숫자로 변환해 더합니다.
 
@@ -120,9 +137,14 @@ public class Main {
 
 ## 1152 단어의 개수 {#boj-1152}
 
-[백준 1152번 문제 보기](https://www.acmicpc.net/problem/1152) · Java 11 · 2026.12.24 해결
+<span class="pf-tier">Bronze II</span> · [백준 1152번 문제 보기](https://www.acmicpc.net/problem/1152) · Java 11 · 2026.12.24 해결
 
 **문제** 영문 대소문자와 공백으로 된 문장에서 단어가 몇 개인지 출력합니다. 문장 앞뒤에 공백이 있을 수 있습니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre> spring boot and redis </pre></div>
+<div><p>출력 예시</p><pre>4</pre></div>
+</div>
 
 **풀이** `StringTokenizer`로 자른 토큰 수를 셉니다.
 
@@ -152,9 +174,15 @@ public class Main {
 
 ## 2675 문자열 반복 {#boj-2675}
 
-[백준 2675번 문제 보기](https://www.acmicpc.net/problem/2675) · Java 11 · 2026.12.25 해결
+<span class="pf-tier">Bronze II</span> · [백준 2675번 문제 보기](https://www.acmicpc.net/problem/2675) · Java 11 · 2026.12.25 해결
 
 **문제** 테스트 케이스마다 반복 횟수 R과 문자열 S를 받아, S의 각 글자를 R번씩 반복한 문자열을 출력합니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>1
+2 JAVA</pre></div>
+<div><p>출력 예시</p><pre>JJAAVVAA</pre></div>
+</div>
 
 **풀이** 바깥에서 테스트 케이스를, 가운데에서 글자를, 안쪽에서 반복 횟수를 돕니다.
 

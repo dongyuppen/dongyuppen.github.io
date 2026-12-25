@@ -3,12 +3,12 @@ title: 조건문
 order: 2
 description: 범위 비교, 여러 조건을 묶는 순서, 시간 계산에서의 자리 내림
 problems:
-  - { id: 9498, name: "시험 성적" }
-  - { id: 2753, name: "윤년" }
-  - { id: 14681, name: "사분면 고르기" }
-  - { id: 2884, name: "알람 시계" }
-  - { id: 2525, name: "오븐 시계" }
-  - { id: 2480, name: "주사위 세개" }
+  - { id: 9498, name: "시험 성적", tier: "Bronze V" }
+  - { id: 2753, name: "윤년", tier: "Bronze V" }
+  - { id: 14681, name: "사분면 고르기", tier: "Bronze V" }
+  - { id: 2884, name: "알람 시계", tier: "Bronze III" }
+  - { id: 2525, name: "오븐 시계", tier: "Bronze III" }
+  - { id: 2480, name: "주사위 세개", tier: "Bronze IV" }
 ---
 
 [← 코딩테스트 전체 목록](/coding-test/)
@@ -19,9 +19,14 @@ problems:
 
 ## 9498 시험 성적 {#boj-9498}
 
-[백준 9498번 문제 보기](https://www.acmicpc.net/problem/9498) · Java 11 · 2025.09.02 해결
+<span class="pf-tier">Bronze V</span> · [백준 9498번 문제 보기](https://www.acmicpc.net/problem/9498) · Java 11 · 2025.09.02 해결
 
 **문제** 점수를 받아 90점 이상은 A, 80점 이상은 B, 70점 이상은 C, 60점 이상은 D, 나머지는 F를 출력합니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>85</pre></div>
+<div><p>출력 예시</p><pre>B</pre></div>
+</div>
 
 **풀이** 높은 점수부터 `if - else if`로 차례로 검사합니다.
 
@@ -62,9 +67,14 @@ public class Main {
 
 ## 2753 윤년 {#boj-2753}
 
-[백준 2753번 문제 보기](https://www.acmicpc.net/problem/2753) · Java 11 · 2025.09.02 해결
+<span class="pf-tier">Bronze V</span> · [백준 2753번 문제 보기](https://www.acmicpc.net/problem/2753) · Java 11 · 2025.09.02 해결
 
 **문제** 연도가 윤년이면 1, 아니면 0을 출력합니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>2024</pre></div>
+<div><p>출력 예시</p><pre>1</pre></div>
+</div>
 
 **풀이** 윤년 규칙을 한 줄의 논리식으로 옮깁니다. 4의 배수이면서 100의 배수가 아니거나, 400의 배수이면 윤년입니다.
 
@@ -100,9 +110,15 @@ public class Main {
 
 ## 14681 사분면 고르기 {#boj-14681}
 
-[백준 14681번 문제 보기](https://www.acmicpc.net/problem/14681) · Java 11 · 2025.09.06 해결
+<span class="pf-tier">Bronze V</span> · [백준 14681번 문제 보기](https://www.acmicpc.net/problem/14681) · Java 11 · 2025.09.06 해결
 
 **문제** 좌표 (x, y)가 몇 번째 사분면에 있는지 출력합니다. x와 y는 0이 아닙니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>-3
+7</pre></div>
+<div><p>출력 예시</p><pre>2</pre></div>
+</div>
 
 **풀이** x와 y의 부호 조합 네 가지를 `else if`로 나눕니다.
 
@@ -144,9 +160,14 @@ public class Main {
 
 ## 2884 알람 시계 {#boj-2884}
 
-[백준 2884번 문제 보기](https://www.acmicpc.net/problem/2884) · Java 11 · 2025.09.06 해결
+<span class="pf-tier">Bronze III</span> · [백준 2884번 문제 보기](https://www.acmicpc.net/problem/2884) · Java 11 · 2025.09.06 해결
 
 **문제** 알람 시각(시, 분)을 받아 45분 앞당긴 시각을 출력합니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>7 20</pre></div>
+<div><p>출력 예시</p><pre>6 35</pre></div>
+</div>
 
 **풀이** 분이 45보다 작으면 시에서 한 시간을 빌려 온 뒤 45를 뺍니다.
 
@@ -185,9 +206,15 @@ public class Main {
 
 ## 2525 오븐 시계 {#boj-2525}
 
-[백준 2525번 문제 보기](https://www.acmicpc.net/problem/2525) · Java 11 · 2025.09.06 해결
+<span class="pf-tier">Bronze III</span> · [백준 2525번 문제 보기](https://www.acmicpc.net/problem/2525) · Java 11 · 2025.09.06 해결
 
 **문제** 현재 시각과 요리에 필요한 시간(분)을 받아 요리가 끝나는 시각을 출력합니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>17 50
+25</pre></div>
+<div><p>출력 예시</p><pre>18 15</pre></div>
+</div>
 
 **풀이** 시와 분을 **모두 분으로 바꿔 더한 뒤** 다시 시와 분으로 나눕니다.
 
@@ -224,9 +251,14 @@ public class Main {
 
 ## 2480 주사위 세개 {#boj-2480}
 
-[백준 2480번 문제 보기](https://www.acmicpc.net/problem/2480) · Java 11 · 2025.09.06 해결
+<span class="pf-tier">Bronze IV</span> · [백준 2480번 문제 보기](https://www.acmicpc.net/problem/2480) · Java 11 · 2025.09.06 해결
 
 **문제** 주사위 세 개의 눈을 받아 규칙에 따라 상금을 계산합니다. 셋이 같으면 10,000원 + 눈×1,000원, 둘이 같으면 1,000원 + 같은 눈×100원, 모두 다르면 가장 큰 눈×100원입니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>5 2 5</pre></div>
+<div><p>출력 예시</p><pre>1500</pre></div>
+</div>
 
 **풀이** 경우가 좁은 것부터(셋이 같음 → 둘이 같음 → 모두 다름) 검사합니다.
 
