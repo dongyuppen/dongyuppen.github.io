@@ -3,15 +3,92 @@ title: 입출력과 사칙연산
 order: 1
 description: 출력에서 특수문자를 다루는 법, 같은 입력을 수와 문자열로 다르게 계산하는 법
 problems:
+  - { id: 2420, name: "사파리월드", tier: "Bronze V" }
+  - { id: 5338, name: "마이크로소프트 로고", tier: "Bronze V" }
   - { id: 25083, name: "새싹", tier: "Bronze V" }
   - { id: 31403, name: "A + B - C", tier: "Bronze IV" }
 ---
 
 [← 코딩테스트 전체 목록](/coding-test/)
 
-다루는 내용: 출력에서 특수문자를 다루는 법, 같은 입력을 수와 문자열로 다르게 계산하는 법. 문제 2개를 정리했습니다.
+다루는 내용: 출력에서 특수문자를 다루는 법, 같은 입력을 수와 문자열로 다르게 계산하는 법. 문제 4개를 정리했습니다.
 
-[25083 새싹](#boj-25083) · [31403 A + B - C](#boj-31403)
+[2420 사파리월드](#boj-2420) · [5338 마이크로소프트 로고](#boj-5338) · [25083 새싹](#boj-25083) · [31403 A + B - C](#boj-31403)
+
+## 2420 사파리월드 {#boj-2420}
+
+<span class="pf-tier">Bronze V</span> · [백준 2420번 문제 보기](https://www.acmicpc.net/problem/2420) · Java 11 · 2026.12.25 해결
+
+**문제** 두 정수 N과 M을 한 줄로 받아 두 값의 차이 `|N - M|`을 출력합니다. 각 값은 -20억부터 20억까지입니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>2000000000 -2000000000</pre></div>
+<div><p>출력 예시</p><pre>4000000000</pre></div>
+</div>
+
+**풀이** 두 값의 차이는 최대 40억이라 `int`(약 21억까지)에 담을 수 없습니다. 그래서 두 값을 `long`으로 읽고, `Math.abs`로 뺄셈 결과의 부호를 없앱니다.
+
+```java
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.StringTokenizer;
+
+public class Main {
+    public static void main(String[] args) throws IOException{
+    	BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+    	StringTokenizer st = new StringTokenizer(br.readLine());
+    	
+    	long n = Long.parseLong(st.nextToken());
+    	long m = Long.parseLong(st.nextToken());
+    	
+    	System.out.print(Math.abs(n-m));
+    }
+}
+```
+
+**코드 설명**
+
+- `StringTokenizer`로 한 줄에 함께 들어온 두 값을 나눕니다.
+- `Long.parseLong`으로 읽어 `n - m`이 `long` 범위에서 계산되게 합니다.
+- `Math.abs`는 음수면 부호를 바꿔 주므로 어느 쪽이 크든 같은 답이 나옵니다.
+
+**시간 복잡도** 입력 두 개만 처리하므로 O(1)입니다.
+
+## 5338 마이크로소프트 로고 {#boj-5338}
+
+<span class="pf-tier">Bronze V</span> · [백준 5338번 문제 보기](https://www.acmicpc.net/problem/5338) · Java 11 · 2026.12.25 해결
+
+**문제** 정해진 모양의 로고 그림을 그대로 출력합니다. 입력은 없습니다.
+
+<div class="pf-io">
+<div><p>출력</p><pre>       _.-;;-._
+'-..-'|   ||   |
+'-..-'|_.-;;-._|
+'-..-'|   ||   |
+'-..-'|_.-''-._|</pre></div>
+</div>
+
+**풀이** 그림을 다섯 줄로 나눠 한 줄씩 `println`으로 출력합니다.
+
+```java
+public class Main {
+    public static void main(String[] args){
+    	System.out.println("       _.-;;-._");
+    	System.out.println("'-..-'|   ||   |");
+    	System.out.println("'-..-'|_.-;;-._|");
+    	System.out.println("'-..-'|   ||   |");
+    	System.out.println("'-..-'|_.-''-._|");	
+    }
+}
+```
+
+**코드 설명**
+
+- 그림에 쓰이는 작은따옴표는 자바 문자열 안에서 이스케이프 없이 그대로 쓸 수 있습니다.
+- 첫 줄 앞의 공백과 세로줄 사이의 공백도 그림의 일부라 개수를 정확히 맞춰야 합니다.
+
+**시간 복잡도** 입력에 따라 달라지는 것이 없어 O(1)입니다.
 
 ## 25083 새싹 {#boj-25083}
 
