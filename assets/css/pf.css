@@ -474,31 +474,17 @@ body.s { --ok: #14926a; --bad: #dc4a41; --warn: #c7791b; }
 .s-yut-result span { font-weight: 700; color: var(--slate); }
 .s-yut-track strong { font-size: 30px; font-weight: 900; margin-right: 10px; }
 .s-yut-track span { color: var(--slate); font-size: 14px; }
-.s main .s-yut-track ol { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-block: 16px; max-width: 300px; }
-.s-yut-track li { aspect-ratio: 1; border-radius: 50%; background: var(--mist); border: 2px solid var(--line); transition: transform 0.15s, background 0.15s; }
-/* 20칸을 네모 말판의 둘레로 놓는다 */
-.s-yut-track li:nth-child(n + 1):nth-child(-n + 6) { grid-row: 1; }
-.s-yut-track li:nth-child(1) { grid-column: 1; }
-.s-yut-track li:nth-child(2) { grid-column: 2; }
-.s-yut-track li:nth-child(3) { grid-column: 3; }
-.s-yut-track li:nth-child(4) { grid-column: 4; }
-.s-yut-track li:nth-child(5) { grid-column: 5; }
-.s-yut-track li:nth-child(6) { grid-column: 6; }
-.s-yut-track li:nth-child(7) { grid-area: 2 / 6; }
-.s-yut-track li:nth-child(8) { grid-area: 3 / 6; }
-.s-yut-track li:nth-child(9) { grid-area: 4 / 6; }
-.s-yut-track li:nth-child(10) { grid-area: 5 / 6; }
-.s-yut-track li:nth-child(11) { grid-area: 6 / 6; }
-.s-yut-track li:nth-child(12) { grid-area: 6 / 5; }
-.s-yut-track li:nth-child(13) { grid-area: 6 / 4; }
-.s-yut-track li:nth-child(14) { grid-area: 6 / 3; }
-.s-yut-track li:nth-child(15) { grid-area: 6 / 2; }
-.s-yut-track li:nth-child(16) { grid-area: 6 / 1; }
-.s-yut-track li:nth-child(17) { grid-area: 5 / 1; }
-.s-yut-track li:nth-child(18) { grid-area: 4 / 1; }
-.s-yut-track li:nth-child(19) { grid-area: 3 / 1; }
-.s-yut-track li:nth-child(20) { grid-area: 2 / 1; }
-.s-yut-track li.is-here { background: var(--cobalt); border-color: var(--cobalt); transform: scale(1.3); }
+.s-yut-board { display: block; width: 100%; max-width: 400px; height: auto; margin: 14px auto; }
+.s-yut-line { stroke: var(--line); stroke-width: 4; }
+.s-yut-node { fill: var(--paper); stroke: var(--slate); stroke-width: 2; }
+.s-yut-node.is-big { stroke-width: 3; }
+.s-yut-ring { fill: none; stroke: var(--slate); stroke-width: 1.5; }
+.s-yut-arrow { fill: none; stroke: var(--cobalt); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.s-yut-label { fill: var(--slate); font-size: 13px; font-weight: 700; }
+.s-yut-piece { transition: transform 0.18s ease-out; }
+.s-yut-piece circle { fill: var(--cobalt); stroke: var(--paper); stroke-width: 3; }
+.s-yut-piece .s-yut-dot { fill: var(--paper); stroke: none; }
+.s-yut-piece.is-waiting { opacity: 0.55; }
 .s main .s-yut-note { font-size: 13px; color: var(--slate); }
 .s main .s-play { display: inline-block; font-weight: 800; font-size: 14px; background: var(--cobalt-soft); border-radius: 999px; padding: 4px 14px; text-decoration: none; }
 .s main .s-play:hover { background: var(--cobalt); color: var(--on-cobalt); }
