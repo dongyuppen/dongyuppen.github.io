@@ -1,0 +1,38 @@
+---
+layout: site
+---
+{%- assign tech = site.posts | where_exp: "x", "x.categories contains '기술 블로그'" -%}
+{%- assign topics = "인프라·배포·운영|데이터·DB|동시성·실시간|보안·인증|LLM·안정성|API·설계·성능" | split: "|" -%}
+<div class="s-wrap s-page" data-filter-root>
+  <header class="s-page-head">
+    <h1>기술 블로그</h1>
+    <div class="s-page-intro">{{ content }}</div>
+  </header>
+
+  <div class="s-filters">
+    <div class="s-filter" role="group" aria-label="프로젝트로 거르기">
+      <button type="button" data-key="project" data-value="" aria-pressed="true">모든 프로젝트</button>
+      <button type="button" data-key="project" data-value="crewing" aria-pressed="false">크루윙</button>
+      <button type="button" data-key="project" data-value="ubnori" aria-pressed="false">윱놀이</button>
+      <button type="button" data-key="project" data-value="bestpay" aria-pressed="false">BestPay</button>
+      <button type="button" data-key="project" data-value="teolhanol" aria-pressed="false">털 한 올</button>
+    </div>
+    <div class="s-filter is-small" role="group" aria-label="주제로 거르기">
+      <button type="button" data-key="topic" data-value="" aria-pressed="true">모든 주제</button>
+      {%- for topic in topics %}
+      <button type="button" data-key="topic" data-value="{{ topic }}" aria-pressed="false">{{ topic }}</button>
+      {%- endfor %}
+    </div>
+    <label class="s-search">
+      <span class="s-sr">글 검색</span>
+      <input type="search" placeholder="제목이나 내용으로 찾기" autocomplete="off">
+    </label>
+  </div>
+
+  <div class="s-grid-posts" id="tech-post-list">
+    {%- for post in tech %}
+    {% include pf-post-card.html post=post %}
+    {%- endfor %}
+  </div>
+  <p data-empty hidden>조건에 맞는 글이 없습니다.</p>
+</div>

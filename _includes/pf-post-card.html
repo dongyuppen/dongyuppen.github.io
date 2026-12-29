@@ -1,0 +1,16 @@
+{%- assign post = include.post -%}
+{%- assign cover = site.data.covers[post.slug] -%}
+<article class="s-post" data-item data-topic="{{ post.topic }}" data-project="{{ cover.projects | join: '|' }}">
+  <a class="post-preview" href="{{ post.url | relative_url }}">
+    <span class="s-cover" data-tone="{{ cover.projects[0] | default: 'etc' }}" aria-hidden="true">
+      <span class="s-cover-fig">{{ cover.fig | default: post.topic }}</span>
+      <span class="s-cover-cap">{{ cover.cap }}</span>
+    </span>
+    <span class="s-post-body">
+      <span class="s-post-topic">{{ post.topic }}</span>
+      <strong>{{ post.title }}</strong>
+      <span class="s-post-desc">{{ post.description }}</span>
+      <span class="s-post-date post-meta"><span class="me-auto">{{ post.date | date: "%Y.%m.%d" }}</span></span>
+    </span>
+  </a>
+</article>

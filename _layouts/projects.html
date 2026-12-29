@@ -1,0 +1,61 @@
+---
+layout: site
+---
+{%- assign p = site.data.portfolio -%}
+<div class="s-wrap s-page" data-filter-root>
+  <header class="s-page-head">
+    <h1>프로젝트</h1>
+    <p>맡은 일과 푼 문제를 함께 적었습니다. 카드를 누르면 원인과 해결 과정을 볼 수 있습니다.</p>
+  </header>
+
+  <div class="s-filter" role="group" aria-label="프로젝트 형태">
+    <button type="button" data-key="group" data-value="" aria-pressed="true">전체</button>
+    <button type="button" data-key="group" data-value="team" aria-pressed="false">팀</button>
+    <button type="button" data-key="group" data-value="solo" aria-pressed="false">개인</button>
+    <button type="button" data-key="group" data-value="hackathon" aria-pressed="false">해커톤</button>
+  </div>
+
+  <div class="s-project-list">
+    {%- for pr in p.projects %}
+    {%- assign extra = site.data.problems[pr.id] %}
+    <article class="s-row-card" id="{{ pr.id }}" data-item data-group="{{ extra.group }}">
+      <a class="s-card-shot{% if pr.image_shape == 'square' %} is-square{% endif %}" href="{{ '/projects/' | append: pr.id | append: '/' | relative_url }}" tabindex="-1" aria-hidden="true">
+        {%- for img in pr.images %}<img src="{{ img.src | relative_url }}" alt="" width="{{ img.width }}" height="{{ img.height }}" loading="lazy">{% endfor %}
+      </a>
+      <div class="s-card-body">
+        <h2><a href="{{ '/projects/' | append: pr.id | append: '/' | relative_url }}">{{ pr.name }}</a></h2>
+        <p class="s-meta"><span>{{ pr.kind }}</span><span>{{ pr.period }}</span><span>{{ pr.status }}</span></p>
+        <p>{{ pr.summary }}</p>
+        <p class="s-role"><strong>내 역할</strong> {{ pr.role }}</p>
+        <ul class="s-questions" aria-label="푼 문제">
+          {%- for q in extra.problems %}<li>{{ q.question }}</li>{% endfor %}
+        </ul>
+        <ul class="s-chips" aria-label="사용 기술">
+          {%- for s in pr.stack %}<li>{{ s }}</li>{% endfor %}
+        </ul>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+
+  <section class="s-section" aria-label="그 밖의 프로젝트">
+    <div class="s-head"><h2>그 밖의 프로젝트</h2></div>
+    <ul class="s-others">
+      {%- assign skip = "crewing,eulgpt,ubnori,bestpay,teolhanol,eulji-bridge" | split: "," %}
+      {%- assign others = site.posts | where_exp: "x", "x.categories contains '프로젝트'" %}
+      {%- for post in others %}
+      {%- unless skip contains post.slug %}
+      {%- if post.categories contains '개인 프로젝트' %}{% assign g = "solo" %}{% else %}{% assign g = "team" %}{% endif %}
+      {%- if post.slug == 'market-tong' or post.slug == 'camp-job' %}{% assign g = "hackathon" %}{% endif %}
+      <li data-item data-group="{{ g }}">
+        <a href="{{ post.url | relative_url }}">
+          <strong>{{ post.title }}</strong>
+          <span>{{ post.description }}</span>
+        </a>
+      </li>
+      {%- endunless %}
+      {%- endfor %}
+    </ul>
+    <p data-empty hidden>해당하는 프로젝트가 없습니다.</p>
+  </section>
+</div>

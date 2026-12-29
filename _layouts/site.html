@@ -1,0 +1,38 @@
+---
+layout: compress
+---
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {% seo title=false %}
+  <meta property="og:image" content="{{ site.social_preview_image | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>{% if page.url == '/' %}{{ site.title }}{% else %}{{ page.title }} | {{ site.title }}{% endif %}</title>
+  {% include favicons.html %}
+  <script src="{{ '/assets/js/dist/theme.min.js' | relative_url }}"></script>
+  {% include pf-assets.html %}
+  {%- if jekyll.environment == 'production' and site.analytics.goatcounter.id %}
+  {% include analytics/goatcounter.html %}
+  {%- endif %}
+</head>
+<body class="s">
+  <a class="s-skip" href="#main">본문 바로가기</a>
+  {% include pf-header.html %}
+  <main id="main">
+    {{ content }}
+  </main>
+  <footer class="s-foot" aria-label="Site Info">
+    <div class="s-wrap s-foot-in">
+      <p>© {{ site.time | date: "%Y" }} {{ site.data.portfolio.intro.name }}</p>
+      <p class="s-links">
+        <a href="mailto:{{ site.social.email }}">{{ site.social.email }}</a>
+        <a href="https://github.com/{{ site.github.username }}" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/dongyup-kim" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://app.notion.com/p/420e77eb812681e78c67d76770c2c7cc" target="_blank" rel="noopener">Notion 포트폴리오</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

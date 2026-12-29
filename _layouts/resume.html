@@ -1,0 +1,63 @@
+---
+layout: site
+---
+{%- comment -%} 공개 페이지라 전화번호와 생년월일은 넣지 않는다. {%- endcomment -%}
+{%- assign p = site.data.portfolio -%}
+<div class="s-wrap s-page s-resume">
+  <p class="s-actions s-noprint"><button type="button" class="s-btn" data-print hidden>인쇄하거나 PDF로 저장</button></p>
+  <article class="s-sheet">
+    <header>
+      <h1>{{ p.intro.name }}</h1>
+      <p class="s-resume-role">{{ p.intro.role }}</p>
+      <p class="s-links">
+        <a href="mailto:{{ site.social.email }}">{{ site.social.email }}</a>
+        <a href="https://github.com/{{ site.github.username }}">github.com/{{ site.github.username }}</a>
+        <a href="{{ site.url }}">{{ site.url | remove: "https://" }}</a>
+      </p>
+      <p>{{ p.intro.lead }}</p>
+    </header>
+
+    <section>
+      <h2>기술</h2>
+      <dl class="s-resume-rows">
+        {%- for s in p.skills %}
+        <div><dt>{{ s.label }}</dt><dd>{{ s.items }}</dd></div>
+        {%- endfor %}
+      </dl>
+    </section>
+
+    <section>
+      <h2>프로젝트</h2>
+      {%- for pr in p.projects %}
+      <div class="s-resume-item">
+        <h3><a href="{{ '/projects/' | append: pr.id | append: '/' | absolute_url }}">{{ pr.name }}</a></h3>
+        <p class="s-meta"><span>{{ pr.period }}</span><span>{{ pr.kind }}</span><span>{{ pr.role }}</span></p>
+        <p>{{ pr.summary }}</p>
+        <ul>
+          {%- for pt in pr.points %}<li>{{ pt }}</li>{% endfor %}
+        </ul>
+        <p class="s-resume-stack">{{ pr.stack | join: ", " }}</p>
+      </div>
+      {%- endfor %}
+    </section>
+
+    <section>
+      <h2>학력과 활동</h2>
+      <dl class="s-resume-rows">
+        {%- for h in p.history %}
+        <div><dt>{{ h.period }}</dt><dd><strong>{{ h.title }}</strong><br>{{ h.text }}</dd></div>
+        {%- endfor %}
+      </dl>
+    </section>
+
+    <section>
+      <h2>자격과 수료</h2>
+      <p>{{ p.certs | join: ", " }}</p>
+    </section>
+
+    <section>
+      <h2>개발 방식</h2>
+      <p>{{ p.method }}</p>
+    </section>
+  </article>
+</div>

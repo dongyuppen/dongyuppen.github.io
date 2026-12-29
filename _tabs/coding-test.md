@@ -2,6 +2,7 @@
 title: 코딩테스트
 icon: fas fa-code
 order: 4.5
+layout: coding
 ---
 
 {% assign topics = site.coding | sort: "order" %}
