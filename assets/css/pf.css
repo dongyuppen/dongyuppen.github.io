@@ -14,6 +14,7 @@
   --on-cobalt: #ffffff;
   --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
 
+  --bar-h-narrow: 85px;
   --pf-font: var(--font);
   --pf-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
   --bs-body-font-family: var(--font);
@@ -358,6 +359,12 @@ body.s {
   html:has(body.s) { scroll-behavior: auto; }
 }
 @media print {
+  /* 다크 모드에서 인쇄해도 흰 종이에 진한 글자로 나오게 한다 */
+  :root, :root[data-bs-theme="dark"] {
+    --paper: #ffffff; --mist: #f2f5fa; --ink: #0e1726; --slate: #4c596e; --line: #dce2ec;
+    --cobalt: #2743d6; --cobalt-soft: #e8ecfd; --on-cobalt: #ffffff;
+    color-scheme: light;
+  }
   @page { size: A4; margin: 11mm; }
   .s-bar, .s-foot, .s-noprint, .s-skip { display: none !important; }
   body.s { font-size: 9.5pt; line-height: 1.45; }

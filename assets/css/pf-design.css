@@ -417,3 +417,7 @@ body.s-doc #topbar-title { visibility: hidden; }
 body.s-doc #toc-bar { top: 64px; }
 body.s-doc #panel-wrapper #toc-wrapper { top: 5.5rem; }
 html:has(body.s-doc) { scroll-padding-top: 6rem; }
+@media (max-width: 640px) {
+  body.s-doc #toc-bar { top: var(--bar-h-narrow); }
+  html:has(body.s-doc) { scroll-padding-top: calc(var(--bar-h-narrow) + 4rem); }
+}
