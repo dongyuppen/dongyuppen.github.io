@@ -1,202 +1,4 @@
-/* ==========================================================================
-   Portfolio design (2026-12) — Chirpy 위에 얹는 커스텀 디자인
-   파스텔 3색(하늘 세이지·라벤더 민트·살구 로즈) + 화이트·그레이, 각각 라이트/다크.
-   색은 아래 팔레트의 --pf-* 값만 바꾼다. 선택 색은 pf-theme.js가
-   <html data-pf-color>에 넣고, 라이트/다크는 Chirpy가 data-bs-theme에 넣는다.
-   ========================================================================== */
-
-:root {
-  --pf-radius: 18px;
-  --pf-font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
-  --pf-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
-  --bs-body-font-family: var(--pf-font);
-  /* 색상 선택 버튼에 칠하는 색 */
-  --pf-swatch-sky: #8cc9dd;
-  --pf-swatch-lavender: #b6a8f2;
-  --pf-swatch-apricot: #f6ab98;
-  --pf-swatch-white: #ffffff;
-  --pf-swatch-gray: #9aa1a9;
-}
-
-/* ---- 하늘 세이지 (기본) ---- */
-:root {
-  --pf-ink: #1d3641;
-  --pf-ink-soft: #4a646e;
-  --pf-accent: #17687f;
-  --pf-on-accent: #ffffff;
-  --pf-page: #f7fbfb;
-  --pf-side: #dcedf2;
-  --pf-surface: #ffffff;
-  --pf-hero: #eaf5f8;
-  --pf-code: #f2f8f9;
-  --pf-p1: #d2eaf6;
-  --pf-p2: #dbeede;
-  --pf-p3: #e5e3fa;
-  --pf-p4: #fdefcc;
-  --pf-mark: #cdead2;
-  --pf-line: #dbeaed;
-}
-:root[data-bs-theme="dark"] {
-  --pf-ink: #e3f0f3;
-  --pf-ink-soft: #a9c2ca;
-  --pf-accent: #8fd3e8;
-  --pf-on-accent: #0b2229;
-  --pf-page: #0f181c;
-  --pf-side: #14232a;
-  --pf-surface: #172429;
-  --pf-hero: #162a32;
-  --pf-code: #121f24;
-  --pf-p1: #1f3d4d;
-  --pf-p2: #223f33;
-  --pf-p3: #302f4f;
-  --pf-p4: #463a20;
-  --pf-mark: #2f5a41;
-  --pf-line: #29404a;
-}
-
-/* ---- 라벤더 민트 ---- */
-:root[data-pf-color="lavender"] {
-  --pf-ink: #2c2848;
-  --pf-ink-soft: #57527a;
-  --pf-accent: #5546b8;
-  --pf-on-accent: #ffffff;
-  --pf-page: #faf9fe;
-  --pf-side: #ece7fb;
-  --pf-surface: #ffffff;
-  --pf-hero: #f0ecfd;
-  --pf-code: #f6f4fd;
-  --pf-p1: #e4ddfb;
-  --pf-p2: #d3f1e6;
-  --pf-p3: #dbeafc;
-  --pf-p4: #fbe1ee;
-  --pf-mark: #c9f0df;
-  --pf-line: #e6e1f5;
-}
-:root[data-pf-color="lavender"][data-bs-theme="dark"] {
-  --pf-ink: #ece9f9;
-  --pf-ink-soft: #b7b2d1;
-  --pf-accent: #bcb0ff;
-  --pf-on-accent: #1c1638;
-  --pf-page: #14121f;
-  --pf-side: #1d1a2f;
-  --pf-surface: #1e1c2e;
-  --pf-hero: #232038;
-  --pf-code: #19172a;
-  --pf-p1: #332d57;
-  --pf-p2: #1f4038;
-  --pf-p3: #243455;
-  --pf-p4: #47283a;
-  --pf-mark: #2c5a4a;
-  --pf-line: #35304d;
-}
-
-/* ---- 살구 로즈 ---- */
-:root[data-pf-color="apricot"] {
-  --pf-ink: #432d2f;
-  --pf-ink-soft: #705254;
-  --pf-accent: #9c354e;
-  --pf-on-accent: #ffffff;
-  --pf-page: #fffaf8;
-  --pf-side: #fde5dc;
-  --pf-surface: #ffffff;
-  --pf-hero: #ffefe9;
-  --pf-code: #fdf5f2;
-  --pf-p1: #ffded0;
-  --pf-p2: #fbdbe5;
-  --pf-p3: #fff0c4;
-  --pf-p4: #e2f0d8;
-  --pf-mark: #ffe39e;
-  --pf-line: #f6e3dc;
-}
-:root[data-pf-color="apricot"][data-bs-theme="dark"] {
-  --pf-ink: #f6e9e7;
-  --pf-ink-soft: #cbb1b0;
-  --pf-accent: #ffadbd;
-  --pf-on-accent: #3a0f19;
-  --pf-page: #1b1415;
-  --pf-side: #271c1d;
-  --pf-surface: #261c1e;
-  --pf-hero: #2e2022;
-  --pf-code: #20181a;
-  --pf-p1: #4c2f27;
-  --pf-p2: #472733;
-  --pf-p3: #463a1b;
-  --pf-p4: #2c3d27;
-  --pf-mark: #5c4915;
-  --pf-line: #433133;
-}
-
-/* ---- 화이트 ---- */
-:root[data-pf-color="white"] {
-  --pf-ink: #16181d;
-  --pf-ink-soft: #565c66;
-  --pf-accent: #1f5fbf;
-  --pf-on-accent: #ffffff;
-  --pf-page: #ffffff;
-  --pf-side: #f7f8f9;
-  --pf-surface: #ffffff;
-  --pf-hero: #f6f7f9;
-  --pf-code: #f8f9fa;
-  --pf-p1: #eceef2;
-  --pf-p2: #eceef2;
-  --pf-p3: #eceef2;
-  --pf-p4: #eceef2;
-  --pf-mark: #dbe8fb;
-  --pf-line: #e5e7eb;
-}
-:root[data-pf-color="white"][data-bs-theme="dark"] {
-  --pf-ink: #f4f5f7;
-  --pf-ink-soft: #a8adb6;
-  --pf-accent: #8ab4f8;
-  --pf-on-accent: #0b1a33;
-  --pf-page: #09090a;
-  --pf-side: #111113;
-  --pf-surface: #121214;
-  --pf-hero: #151518;
-  --pf-code: #101012;
-  --pf-p1: #222328;
-  --pf-p2: #222328;
-  --pf-p3: #222328;
-  --pf-p4: #222328;
-  --pf-mark: #22355c;
-  --pf-line: #27282d;
-}
-
-/* ---- 그레이 ---- */
-:root[data-pf-color="gray"] {
-  --pf-ink: #24272c;
-  --pf-ink-soft: #4b5058;
-  --pf-accent: #3f4a57;
-  --pf-on-accent: #ffffff;
-  --pf-page: #eef0f2;
-  --pf-side: #dfe2e6;
-  --pf-surface: #fafbfb;
-  --pf-hero: #e4e7ea;
-  --pf-code: #f4f5f6;
-  --pf-p1: #d6dade;
-  --pf-p2: #dde0e4;
-  --pf-p3: #d6dade;
-  --pf-p4: #dde0e4;
-  --pf-mark: #c9ced4;
-  --pf-line: #d3d7dc;
-}
-:root[data-pf-color="gray"][data-bs-theme="dark"] {
-  --pf-ink: #e8eaed;
-  --pf-ink-soft: #b6bcc4;
-  --pf-accent: #cdd5df;
-  --pf-on-accent: #1d2127;
-  --pf-page: #202225;
-  --pf-side: #282b2f;
-  --pf-surface: #2b2e33;
-  --pf-hero: #2d3035;
-  --pf-code: #25282c;
-  --pf-p1: #3a3e45;
-  --pf-p2: #363a40;
-  --pf-p3: #3a3e45;
-  --pf-p4: #363a40;
-  --pf-mark: #4a5058;
-  --pf-line: #3b3f45;
-}
+/* 글·코딩테스트 주제 페이지(Chirpy)에 얹는 디자인. 색 값은 pf.css에 있다. */
 
 /* ---- 팔레트 → Chirpy 변수 (라이트/다크 공통) ---- */
 :root,
@@ -245,20 +47,6 @@
   --sidebar-btn-bg: var(--pf-surface);
   --sidebar-btn-color: var(--pf-ink);
 }
-/* 다크에서는 surface가 사이드바와 비슷해서 현재 메뉴 배경을 따로 둔다 */
-:root[data-bs-theme="dark"] {
-  --sidebar-hover-bg: var(--pf-p1);
-}
-/* 화이트는 배경끼리 차이가 작아 사이드바 경계선과 현재 메뉴 배경을 따로 둔다 */
-:root[data-pf-color="white"] {
-  --sidebar-border-color: var(--pf-line);
-  --sidebar-hover-bg: var(--pf-p1);
-}
-/* 그레이는 링크 색이 본문과 비슷해 밑줄을 진하게 */
-:root[data-pf-color="gray"] {
-  --link-underline-color: var(--pf-ink-soft);
-}
-
 /* ---- 기본 ---- */
 html {
   scroll-padding-top: 5rem;
@@ -305,142 +93,6 @@ samp,
 #topbar-wrapper {
   background: var(--topbar-bg);
   border-bottom: 1px solid var(--main-border-color);
-}
-
-/* ---- 사이드바 ---- */
-#sidebar {
-  border-right: 1px solid var(--sidebar-border-color);
-}
-#sidebar .profile-wrapper {
-  margin-top: 3rem;
-}
-#sidebar #avatar {
-  width: 112px;
-  height: 112px;
-  padding: 4px;
-  border: 0 !important;
-  background: var(--pf-surface);
-  box-shadow: none;
-  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-#sidebar #avatar:hover {
-  transform: rotate(-4deg) scale(1.04);
-}
-#sidebar #avatar img {
-  border-radius: 50%;
-}
-#sidebar .site-title {
-  font-family: var(--pf-font);
-  font-weight: 800;
-  font-size: 1.35rem !important;
-  letter-spacing: -0.03em;
-  line-height: 1.35;
-  word-break: keep-all;
-  margin-top: 0.4rem;
-}
-#sidebar .site-subtitle {
-  font-style: normal !important;
-  font-size: 0.82rem;
-  line-height: 1.55;
-  color: var(--pf-ink-soft);
-  word-break: keep-all;
-}
-#sidebar ul {
-  padding: 0 0.9rem;
-}
-#sidebar .nav-link {
-  border-radius: 12px;
-  padding: 0.7rem 1rem !important;
-  margin: 0.15rem 0;
-  font-weight: 600;
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-#sidebar .nav-link {
-  color: var(--pf-ink-soft);
-}
-#sidebar .nav-link:hover {
-  transform: translateX(3px);
-  color: var(--pf-ink);
-  background: var(--sidebar-hover-bg);
-}
-#sidebar .nav-item.active .nav-link {
-  color: var(--pf-accent);
-  background: var(--sidebar-hover-bg);
-  box-shadow: none;
-}
-#sidebar .nav-item.active .nav-link::before {
-  display: none;
-}
-#sidebar .sidebar-bottom .btn,
-#sidebar .sidebar-bottom a {
-  border-radius: 10px;
-}
-#sidebar .sidebar-bottom a,
-#sidebar .sidebar-bottom button {
-  color: var(--pf-ink);
-}
-
-/* ---- 테마 색상 선택 (pf-theme.js가 삽입) ---- */
-.pf-colors {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.1rem;
-  width: 100%;
-  margin: 0 0 0.7rem;
-  padding: 0;
-  border: 0;
-}
-.pf-colors legend {
-  float: left;
-  width: auto;
-  margin: 0 0.35rem 0 0;
-  font-size: 0.78rem;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--pf-ink-soft);
-}
-.pf-colors label {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 30px;
-  cursor: pointer;
-}
-.pf-colors input {
-  appearance: none;
-  width: 20px;
-  height: 20px;
-  margin: 0;
-  border: 1px solid rgba(110, 116, 124, 0.55);
-  border-radius: 50%;
-  background: var(--pf-swatch);
-  cursor: pointer;
-}
-.pf-colors input:checked {
-  box-shadow: 0 0 0 2px var(--pf-side), 0 0 0 4px var(--pf-ink);
-}
-.pf-colors input:focus-visible {
-  outline: 2px solid var(--pf-accent);
-  outline-offset: 6px;
-}
-
-/* 낮은 화면(노트북)에서도 색상 선택과 아이콘이 첫 화면에 보이게 */
-@media (min-width: 850px) and (max-height: 760px) {
-  #sidebar .profile-wrapper {
-    margin-top: 1.2rem;
-  }
-  #sidebar #avatar {
-    width: 76px;
-    height: 76px;
-  }
-  #sidebar .nav-link {
-    padding-top: 0.42rem !important;
-    padding-bottom: 0.42rem !important;
-    margin: 0;
-  }
 }
 
 .pf-section-label {
@@ -694,84 +346,6 @@ footer {
   }
 }
 
-/* ---- Tech Blog 탭 ---- */
-.pf-tab-lead {
-  margin: 0 0 1.6rem;
-  padding: 1.1rem 1.3rem;
-  border-radius: 16px;
-  background: var(--tag-hover);
-  border: 1px solid var(--tag-border);
-  line-height: 1.75;
-}
-.content .card-wrapper .post-preview,
-.content a.post-preview {
-  border-bottom: 0 !important;
-  text-decoration: none !important;
-  color: inherit;
-}
-#tech-post-list .card-wrapper {
-  margin-bottom: 1.1rem;
-}
-#tech-post-list .card-title {
-  font-weight: 800;
-  font-size: 1.22rem;
-  line-height: 1.4;
-  letter-spacing: -0.03em;
-  color: var(--heading-color);
-}
-#tech-post-list .card-text p {
-  margin: 0;
-  font-size: 0.93rem;
-  line-height: 1.7;
-}
-
-/* Tech Blog: 주제별 그룹 */
-.pf-topic-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0 0 1.8rem;
-}
-.content a.pf-topic-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.42rem 0.9rem;
-  border-radius: 999px;
-  border: 1px solid var(--tag-border);
-  background: var(--tag-hover);
-  color: var(--heading-color);
-  font-size: 0.86rem;
-  font-weight: 700;
-  text-decoration: none;
-  border-bottom: 1px solid var(--tag-border);
-  transition: transform 0.15s ease, border-color 0.15s ease;
-}
-.content a.pf-topic-chip:hover {
-  transform: translateY(-2px);
-  border-color: var(--pf-accent);
-  color: var(--pf-accent);
-}
-.pf-topic-chip span {
-  font-size: 0.75rem;
-  padding: 0 0.45rem;
-  border-radius: 999px;
-  background: var(--pf-accent);
-  color: var(--pf-on-accent);
-}
-.content h2.pf-topic-title {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 2.4rem 0 1rem;
-  scroll-margin-top: 5rem;
-}
-.pf-topic-title span {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--pf-accent);
-}
-
 /* ---- 다이어그램(Mermaid): 선택한 테마 색을 따라간다 ----
    Mermaid가 SVG 안에 id 선택자로 색을 넣어서 !important가 필요하다.
    글꼴은 바꾸지 않는다(상자 크기를 기본 글꼴로 재기 때문에 글자가 잘린다). */
@@ -805,20 +379,6 @@ footer {
   stroke: var(--pf-ink-soft) !important;
 }
 
-/* ---- 코딩테스트 난이도 (solved.ac 브론즈) ---- */
-.pf-tier {
-  display: inline-block;
-  padding: 0 0.5rem;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  color: #9a5314;
-  font-size: 0.78rem;
-  font-weight: 700;
-  line-height: 1.6;
-  white-space: nowrap;
-}
-:root[data-bs-theme="dark"] .pf-tier { color: #e0a263; }
-
 /* ---- 코딩테스트 입출력 예시 ---- */
 .pf-io {
   display: grid;
@@ -839,4 +399,25 @@ footer {
   font-family: var(--pf-mono);
   font-size: 0.85rem;
   line-height: 1.55;
+}
+
+/* ---- 사이트 공통 상단 메뉴에 맞추기 ----
+   사이드바는 스크립트가 찾는 요소라 남겨 두고 화면에서만 뺀다. */
+body.s-doc #sidebar,
+body.s-doc #sidebar-trigger { display: none !important; }
+body.s-doc #main-wrapper {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  width: 100%;
+  max-width: 100%;
+}
+body.s-doc #main-wrapper > .container { max-width: 1160px; }
+body.s-doc #topbar-wrapper { border-bottom: 0; }
+body.s-doc #topbar-title { visibility: hidden; }
+body.s-doc #toc-bar { top: 64px; }
+body.s-doc #panel-wrapper #toc-wrapper { top: 5.5rem; }
+html:has(body.s-doc) { scroll-padding-top: 6rem; }
+@media (max-width: 640px) {
+  body.s-doc #toc-bar { top: var(--bar-h-narrow); }
+  html:has(body.s-doc) { scroll-padding-top: calc(var(--bar-h-narrow) + 4rem); }
 }

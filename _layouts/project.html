@@ -1,0 +1,103 @@
+---
+layout: site
+---
+{%- assign p = site.data.portfolio -%}
+{%- assign pr = p.projects | where: "id", page.project | first -%}
+{%- assign extra = site.data.problems[pr.id] -%}
+<article class="s-wrap s-page s-detail">
+  <p class="s-back"><a href="{{ '/projects/' | relative_url }}">프로젝트 목록</a></p>
+  <header class="s-detail-head">
+    <h1>{{ pr.name }}</h1>
+    <p class="s-detail-lead">{{ pr.summary }}</p>
+    <dl class="s-detail-facts">
+      <div><dt>기간</dt><dd>{{ pr.period }}</dd></div>
+      <div><dt>형태</dt><dd>{{ pr.kind }}</dd></div>
+      <div><dt>상태</dt><dd>{{ pr.status }}</dd></div>
+      <div><dt>내 역할</dt><dd>{{ pr.role }}</dd></div>
+    </dl>
+    <p class="s-actions">
+      <a class="s-btn" href="{{ pr.post | relative_url }}">전체 기록 읽기</a>
+      {%- for l in pr.links %}
+      <a class="s-btn is-line" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>
+      {%- endfor %}
+    </p>
+  </header>
+
+  <figure class="s-gallery{% if pr.image_shape == 'square' %} is-square{% endif %}">
+    <div>
+      {%- for img in pr.images %}
+      <a href="{{ img.src | relative_url }}" target="_blank" rel="noopener" aria-label="{{ img.alt }} 크게 보기">
+        <img src="{{ img.src | relative_url }}" alt="{{ img.alt }}" width="{{ img.width }}" height="{{ img.height }}">
+      </a>
+      {%- endfor %}
+    </div>
+    <figcaption>{{ pr.image_note }}</figcaption>
+  </figure>
+
+  <section aria-label="푼 문제">
+    <h2>푼 문제</h2>
+    <div class="s-problems" data-tabs>
+      <div class="s-problem-tabs" role="tablist" aria-label="문제 고르기">
+        {%- for q in extra.problems %}
+        <button type="button" role="tab" id="t{{ forloop.index }}" aria-controls="q{{ forloop.index }}">{{ q.tab }}</button>
+        {%- endfor %}
+      </div>
+      {%- for q in extra.problems %}
+      <div class="s-problem" role="tabpanel" id="q{{ forloop.index }}" aria-labelledby="t{{ forloop.index }}">
+        <h3>{{ q.question }}</h3>
+        <dl>
+          <div><dt>원인</dt><dd>{{ q.cause }}</dd></div>
+          <div><dt>한 일</dt><dd>{{ q.fix }}</dd></div>
+          <div class="is-result"><dt>결과</dt><dd>{{ q.result }}</dd></div>
+          {%- if q.limit %}
+          <div class="is-limit"><dt>확인하지 못한 것</dt><dd>{{ q.limit }}</dd></div>
+          {%- endif %}
+        </dl>
+        {%- if q.table %}
+        <div class="s-table"><table>
+          {%- for row in q.table %}
+          <tr>{% for cell in row %}{% if forloop.parentloop.first %}<th scope="col">{{ cell }}</th>{% else %}<td>{{ cell }}</td>{% endif %}{% endfor %}</tr>
+          {%- endfor %}
+        </table></div>
+        {%- endif %}
+        {%- assign post = site.posts | where: "slug", q.post | first %}
+        <p><a href="{{ post.url | relative_url }}">{{ post.title }}</a></p>
+      </div>
+      {%- endfor %}
+    </div>
+  </section>
+
+  {%- if pr.flow %}
+  <section aria-label="구조">
+    <h2>구조</h2>
+    <ol class="s-flow">
+      {%- for step in pr.flow %}
+      <li>{% for node in step %}<span>{{ node }}</span>{% endfor %}</li>
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- endif %}
+
+  <section aria-label="한 일" class="s-detail-two">
+    <div>
+      <h2>한 일</h2>
+      <ul class="s-points">
+        {%- for pt in pr.points %}<li>{{ pt }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h2>사용 기술</h2>
+      <ul class="s-chips">
+        {%- for s in pr.stack %}<li>{{ s }}</li>{% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <nav class="s-pager" aria-label="다른 프로젝트">
+    {%- for other in p.projects %}
+    {%- unless other.id == pr.id %}
+    <a href="{{ '/projects/' | append: other.id | append: '/' | relative_url }}"><strong>{{ other.name }}</strong><span>{{ other.kind }}</span></a>
+    {%- endunless %}
+    {%- endfor %}
+  </nav>
+</article>
