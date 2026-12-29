@@ -34,6 +34,20 @@ layout: site
     <figcaption>{{ pr.image_note }}</figcaption>
   </figure>
 
+  {%- if pr.id == "crewing" %}
+  <section aria-label="배포 방식 비교">
+    <h2>배포를 직접 눌러 보세요</h2>
+    {% include pf-sim.html %}
+  </section>
+  <script src="{{ '/assets/js/pf-sim.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {%- elsif pr.id == "ubnori" %}
+  <section aria-label="윷 던지기 맛보기">
+    <h2>한 판 던져 보세요</h2>
+    {% include pf-yut.html %}
+  </section>
+  <script src="{{ '/assets/js/pf-yut.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {%- endif %}
+
   <section aria-label="푼 문제">
     <h2>푼 문제</h2>
     <div class="s-problems" data-tabs>

@@ -87,6 +87,11 @@
     return { size: size, cols: Math.floor(width / size) };
   }
 
+  var pointer = null;
+  var waves = [];
+  var waving = 0;
+  var tip = board.querySelector("[data-tip]");
+
   function draw(list, progress, previous) {
     var ratio = window.devicePixelRatio || 1;
     var width = canvas.clientWidth;
@@ -99,16 +104,107 @@
     ctx.clearRect(0, 0, width, height);
     var grid = layout(list.length, width, height);
     var gap = grid.size > 8 ? 2 : 1;
-    var edge = Math.floor(list.length * progress);
+    var side = grid.size - gap;
     var palette = {};
     ["pass", "fail", "idle", "a", "b", "c", "d", "e", "none"].forEach(function (name) {
       palette[name] = css(name);
     });
-    for (var i = 0; i < list.length; i++) {
-      var name = i < edge || !previous ? list[i] : previous[i];
-      ctx.fillStyle = palette[name];
-      ctx.fillRect((i % grid.cols) * grid.size, Math.floor(i / grid.cols) * grid.size, grid.size - gap, grid.size - gap);
+    var now_ = performance.now();
+    var reach = Math.max(36, grid.size * 4);
+    var lifted = [];
+
+    function square(x, y, scale, color) {
+      var s = side * scale;
+      ctx.fillStyle = color;
+      ctx.fillRect(x + (side - s) / 2, y + (side - s) / 2, s, s);
     }
+
+    for (var i = 0; i < list.length; i++) {
+      var x = (i % grid.cols) * grid.size;
+      var y = Math.floor(i / grid.cols) * grid.size;
+      var scale = 1;
+      var name = list[i];
+      if (previous && progress < 1) {
+        var local = Math.max(0, Math.min(1, (progress * 1.5 - i / list.length) / 0.5));
+        if (local < 1) square(x, y, 1, palette[previous[i]]);
+        if (!local) continue;
+        /* 살짝 넘쳤다가 제자리로 */
+        scale = 1 + 2.7 * Math.pow(local - 1, 3) + 1.7 * Math.pow(local - 1, 2);
+      }
+      for (var w = 0; w < waves.length; w++) {
+        var ring = (now_ - waves[w].at) * 0.45;
+        var off = Math.abs(Math.hypot(x - waves[w].x, y - waves[w].y) - ring);
+        if (off < 30) scale -= 0.75 * (1 - off / 30) * Math.max(0, 1 - ring / 620);
+      }
+      if (pointer) {
+        var d = Math.hypot(x + side / 2 - pointer.x, y + side / 2 - pointer.y);
+        var under = pointer.x >= x && pointer.x < x + grid.size && pointer.y >= y && pointer.y < y + grid.size;
+        if (under) scale = 1.9;
+        else if (d < reach) scale -= 0.5 * (1 - d / reach);
+      }
+      if (scale > 1.01) lifted.push([x, y, scale, palette[name]]);
+      else square(x, y, scale, palette[name]);
+    }
+    lifted.forEach(function (c) { square(c[0], c[1], c[2], c[3]); });
+  }
+
+  /* 화면에 올린 칸이 무엇을 센 것인지 */
+  function describe(index) {
+    var runs = CASES[now.key][now.state].runs;
+    var seen = 0;
+    for (var i = 0; i < runs.length; i++) {
+      seen += runs[i][1];
+      if (index < seen) {
+        var what = runs[i][2] || (runs[i][0] === "none" ? "줄어든 SQL" : "정상 응답(그림)");
+        return (index + 1).toLocaleString() + "번째 칸 · " + what;
+      }
+    }
+    return "";
+  }
+
+  function point(event) {
+    var box = canvas.getBoundingClientRect();
+    return { x: event.clientX - box.left, y: event.clientY - box.top };
+  }
+
+  canvas.addEventListener("pointermove", function (event) {
+    if (still) return;
+    pointer = point(event);
+    var grid = layout(colors.length, canvas.clientWidth, canvas.clientHeight);
+    var col = Math.floor(pointer.x / grid.size);
+    var index = Math.floor(pointer.y / grid.size) * grid.cols + col;
+    var on = col < grid.cols && index >= 0 && index < colors.length;
+    tip.hidden = !on;
+    if (on) {
+      tip.textContent = describe(index);
+      tip.style.left = Math.min(pointer.x, canvas.clientWidth - tip.offsetWidth - 4) + "px";
+      tip.style.top = pointer.y + "px";
+    }
+    if (!waving) draw(colors, 1);
+  });
+  canvas.addEventListener("pointerleave", function () {
+    pointer = null;
+    tip.hidden = true;
+    if (!waving) draw(colors, 1);
+  });
+  canvas.addEventListener("pointerdown", function (event) {
+    if (still) return;
+    var p = point(event);
+    waves.push({ x: p.x, y: p.y, at: performance.now() });
+    if (waving) return;
+    waving = requestAnimationFrame(function ripple(time) {
+      waves = waves.filter(function (w) { return time - w.at < 1400; });
+      draw(colors, 1);
+      waving = waves.length ? requestAnimationFrame(ripple) : 0;
+    });
+  });
+
+  /* 큰 숫자는 0에서부터 센다 */
+  function countUp(text, progress) {
+    return text.replace(/[\d,]+/, function (number) {
+      var goal = Number(number.replace(/,/g, ""));
+      return Math.round(goal * progress).toLocaleString("en-US");
+    });
   }
 
   function render(animate) {
@@ -139,21 +235,25 @@
       b.setAttribute("aria-pressed", String(b.dataset.state === now.state));
     });
 
+    tip.hidden = true;
     cancelAnimationFrame(frame);
     clearTimeout(settle);
     if (still || !animate || document.hidden) return draw(colors, 1);
     var start = null;
+    var from = previous || colors.map(function () { return "none"; });
     frame = requestAnimationFrame(function step(time) {
       if (start === null) start = time;
-      var progress = Math.min(1, (time - start) / 700);
-      draw(colors, progress, previous || colors.map(function () { return "none"; }));
+      var progress = Math.min(1, (time - start) / 900);
+      draw(colors, progress, from);
+      el.value.textContent = countUp(view.value, progress);
       if (progress < 1) frame = requestAnimationFrame(step);
     });
     /* 화면이 가려져 애니메이션이 멈춰도 마지막 모습은 남긴다 */
     settle = setTimeout(function () {
       cancelAnimationFrame(frame);
+      el.value.textContent = view.value;
       draw(colors, 1);
-    }, 900);
+    }, 1100);
   }
 
   var touched = false;

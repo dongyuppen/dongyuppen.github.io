@@ -1,0 +1,16 @@
+<div class="s-yut" data-yut id="yut">
+  <div class="s-yut-play">
+    <div class="s-yut-sticks" aria-hidden="true">
+      {%- for i in (1..4) %}
+      <span class="s-stick"><i></i><i></i><i></i></span>
+      {%- endfor %}
+    </div>
+    <p class="s-yut-result" aria-live="polite"><strong data-name>?</strong><span data-say>던져 보세요.</span></p>
+    <button type="button" class="s-btn" data-throw>윷 던지기</button>
+  </div>
+  <div class="s-yut-track">
+    <p><strong data-grade>1학년</strong> <span>말이 한 바퀴 돌 때마다 진급합니다.</span></p>
+    <ol data-track aria-hidden="true"></ol>
+    <p class="s-yut-note">게임의 진급 규칙을 가볍게 옮긴 맛보기이며, 실제 게임 화면은 아닙니다.</p>
+  </div>
+</div>
