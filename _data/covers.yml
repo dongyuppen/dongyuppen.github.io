@@ -1,27 +1,27 @@
 # 기술 블로그 카드의 표지 글자. 글 파일 이름(날짜 제외)이 키다.
 # 여기에 없는 새 글은 주제 이름이 표지가 된다.
-rolling-deploy-zero-downtime: { fig: "실패 0건", cap: 롤링 배포 중 500번 호출, projects: [crewing] }
-jpa-onetoone-eager-n-plus-one: { fig: "223 → 68", cap: 친구 목록 API의 SQL, projects: [crewing] }
-migration-data-outliers: { fig: "2,020", cap: "2,245건 중 복구", projects: [crewing] }
-redis-game-state-concurrency: { fig: "8 → 1", cap: 동시 던지기 중 반영, projects: [ubnori] }
-concurrency-lock-patterns: { fig: "3 + 5", cap: 성공과 거절, projects: [crewing, teolhanol] }
-codebase-risk-analysis-security: { fig: "399", cap: 점검한 파일, projects: [crewing] }
-shared-redis-alb-round-robin: { fig: "Redis 1", cap: 두 서버가 함께 보기, projects: [crewing] }
-cloudwatch-slack-alarm: { fig: "알람 6", cap: 서버 2대의 CPU·메모리·디스크, projects: [crewing] }
-observability-first-ses-iam: { fig: "로그 먼저", cap: 인증 메일 장애, projects: [crewing] }
-migration-runbook-pitfalls: { fig: "함정 3", cap: 이관 런북, projects: [crewing] }
-iam-role-presigned-url: { fig: "ASIA", cap: 임시 자격증명 서명, projects: [crewing] }
-vary-header-cache-bug: { fig: "Vary", cap: 30일 캐시와 언어, projects: [crewing] }
-spring-primary-vs-profile: { fig: "@Profile", cap: 로컬의 진짜 푸시, projects: [crewing] }
-delete-after-counting: { fig: "0건", cap: 세고 나서 삭제, projects: [crewing] }
-push-i18n-persist-language: { fig: "ko en ja", cap: 요청 없는 시점의 언어, projects: [crewing] }
-refresh-token-rotation-reuse: { fig: "재사용", cap: 탈취로 판단, projects: [crewing, bestpay] }
-design-for-inaccurate-inventory: { fig: "수락", cap: 안 맞는 재고의 설계, projects: [bestpay] }
-ubnori-private-document-design: { fig: "PUT", cap: 서버를 거치지 않는 증명서, projects: [ubnori] }
-ubnori-pure-rule-engine: { fig: "90%", cap: 커버리지 기준, projects: [ubnori] }
-ubnori-stomp-jwt-scheduler-mistake: { fig: "@Scheduled", cap: 빼앗긴 스레드, projects: [ubnori] }
-ubnori-leaderless-turn-timer: { fig: "0.5초", cap: 리더 없는 타이머, projects: [ubnori] }
-ubnori-matching-queue: { fig: "1인 1판", cap: 매칭 확정, projects: [ubnori] }
-aes-gcm-converter: { fig: "AES-256", cap: 빠뜨리기 어려운 암호화, projects: [teolhanol] }
-llm-risk-classifier-fallback: { fig: "5초", cap: 넘으면 조심하는 쪽, projects: [teolhanol] }
-sse-sentence-guard-replace: { fig: "replace", cap: 흘러간 문장 되돌리기, projects: [teolhanol] }
+rolling-deploy-zero-downtime: { art: deploy, fig: "실패 0건", cap: 롤링 배포 중 500번 호출, projects: [crewing] }
+jpa-onetoone-eager-n-plus-one: { art: query, fig: "223 → 68", cap: 친구 목록 API의 SQL, projects: [crewing] }
+migration-data-outliers: { art: data, fig: "2,020", cap: "2,245건 중 복구", projects: [crewing] }
+redis-game-state-concurrency: { art: lock, fig: "8 → 1", cap: 동시 던지기 중 반영, projects: [ubnori] }
+concurrency-lock-patterns: { art: lock, fig: "3 + 5", cap: 성공과 거절, projects: [crewing, teolhanol] }
+codebase-risk-analysis-security: { art: shield, fig: "399", cap: 점검한 파일, projects: [crewing] }
+shared-redis-alb-round-robin: { art: store, fig: "Redis 1", cap: 두 서버가 함께 보기, projects: [crewing] }
+cloudwatch-slack-alarm: { art: bell, fig: "알람 6", cap: 서버 2대의 CPU·메모리·디스크, projects: [crewing] }
+observability-first-ses-iam: { art: doc, fig: "로그 먼저", cap: 인증 메일 장애, projects: [crewing] }
+migration-runbook-pitfalls: { art: doc, fig: "함정 3", cap: 이관 런북, projects: [crewing] }
+iam-role-presigned-url: { art: key, fig: "ASIA", cap: 임시 자격증명 서명, projects: [crewing] }
+vary-header-cache-bug: { art: store, fig: "Vary", cap: 30일 캐시와 언어, projects: [crewing] }
+spring-primary-vs-profile: { art: toggle, fig: "@Profile", cap: 로컬의 진짜 푸시, projects: [crewing] }
+delete-after-counting: { art: data, fig: "0건", cap: 세고 나서 삭제, projects: [crewing] }
+push-i18n-persist-language: { art: chat, fig: "ko en ja", cap: 요청 없는 시점의 언어, projects: [crewing] }
+refresh-token-rotation-reuse: { art: key, fig: "재사용", cap: 탈취로 판단, projects: [crewing, bestpay] }
+design-for-inaccurate-inventory: { art: toggle, fig: "수락", cap: 안 맞는 재고의 설계, projects: [bestpay] }
+ubnori-private-document-design: { art: doc, fig: "PUT", cap: 서버를 거치지 않는 증명서, projects: [ubnori] }
+ubnori-pure-rule-engine: { art: toggle, fig: "90%", cap: 커버리지 기준, projects: [ubnori] }
+ubnori-stomp-jwt-scheduler-mistake: { art: timer, fig: "@Scheduled", cap: 빼앗긴 스레드, projects: [ubnori] }
+ubnori-leaderless-turn-timer: { art: timer, fig: "0.5초", cap: 리더 없는 타이머, projects: [ubnori] }
+ubnori-matching-queue: { art: queue, fig: "1인 1판", cap: 매칭 확정, projects: [ubnori] }
+aes-gcm-converter: { art: shield, fig: "AES-256", cap: 빠뜨리기 어려운 암호화, projects: [teolhanol] }
+llm-risk-classifier-fallback: { art: shield, fig: "5초", cap: 넘으면 조심하는 쪽, projects: [teolhanol] }
+sse-sentence-guard-replace: { art: chat, fig: "replace", cap: 흘러간 문장 되돌리기, projects: [teolhanol] }

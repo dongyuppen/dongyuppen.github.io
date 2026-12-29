@@ -3,6 +3,7 @@
 <article class="s-post" data-item data-topic="{{ post.topic }}" data-project="{{ cover.projects | join: '|' }}">
   <a class="post-preview" href="{{ post.url | relative_url }}">
     <span class="s-cover" data-tone="{{ cover.projects[0] | default: 'etc' }}" aria-hidden="true">
+      {% include pf-art.html art=cover.art %}
       <span class="s-cover-fig">{{ cover.fig | default: post.topic }}</span>
       <span class="s-cover-cap">{{ cover.cap }}</span>
     </span>

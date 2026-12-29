@@ -1,0 +1,29 @@
+{%- comment -%}
+  배포 방식을 그림으로 돌려 보는 장치. 측정값이 아니라 원리를 보여 주는 그림이다.
+  단계의 근거: rolling-deploy-zero-downtime 글 (EC2 1대 약 40초, 타깃그룹 제외 → 20초 드레이닝 → 배포 → 재등록 → 헬스체크).
+{%- endcomment -%}
+<div class="s-sim" data-sim>
+  <div class="s-sim-bar">
+    <div class="s-switch" role="group" aria-label="배포 방식">
+      <button type="button" data-mode="single" aria-pressed="false">서버 1대 (고치기 전)</button>
+      <button type="button" data-mode="rolling" aria-pressed="true">2대 롤링 (고친 뒤)</button>
+    </div>
+    <button type="button" class="s-btn" data-deploy>배포 시작</button>
+  </div>
+  <div class="s-stage" data-stage>
+    <canvas aria-hidden="true"></canvas>
+    <div class="s-node is-user" data-node="user"><strong>사용자</strong><span>요청을 계속 보냅니다</span></div>
+    <div class="s-node is-lb" data-node="lb"><strong>ALB</strong><span>요청을 나눠 줍니다</span></div>
+    <div class="s-servers">
+      <div class="s-node is-server" data-node="s0"><strong>서버 1</strong><span data-state>응답 중</span><em data-version>이전 버전</em></div>
+      <div class="s-node is-server" data-node="s1"><strong>서버 2</strong><span data-state>응답 중</span><em data-version>이전 버전</em></div>
+    </div>
+  </div>
+  <p class="s-sim-step" data-step aria-live="polite">배포 시작을 눌러 보세요.</p>
+  <dl class="s-sim-count">
+    <div><dt>보낸 요청</dt><dd data-sent>0</dd></div>
+    <div class="is-ok"><dt>성공</dt><dd data-ok>0</dd></div>
+    <div class="is-bad"><dt>실패</dt><dd data-fail>0</dd></div>
+  </dl>
+  <p class="s-sim-note">원리를 보여 주는 그림이라 실제보다 빠르게 재생하며, 위 숫자는 이 그림 안에서 센 것입니다. 실제로는 배포 중 <a href="{{ '/posts/rolling-deploy-zero-downtime/' | relative_url }}">헬스체크를 500회 이상 호출해 실패 0건</a>을 확인했습니다.</p>
+</div>

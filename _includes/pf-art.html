@@ -1,0 +1,33 @@
+{%- comment -%} 블로그 카드 표지 그림. 글의 주제를 도형으로 그리며, 카드에 손을 대면 움직인다. {%- endcomment -%}
+<svg class="s-art is-{{ include.art | default: 'doc' }}" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+{%- case include.art %}
+{%- when "deploy" %}
+  <path class="ln" d="M8 40h24M32 40c16 0 14-22 30-22M32 40c16 0 14 22 30 22"/><circle class="m1 fl" cx="8" cy="40" r="5"/><rect class="m2 bx" x="66" y="6" width="46" height="24" rx="6"/><rect class="m3 bx" x="66" y="50" width="46" height="24" rx="6"/><circle class="fl" cx="78" cy="18" r="4"/><circle class="fl" cx="78" cy="62" r="4"/>
+{%- when "query" %}
+  <path class="m1 ln" d="M10 12h100"/><path class="m2 ln" d="M10 26h100"/><path class="m3 ln" d="M10 40h100"/><path class="m4 ln" d="M10 54h100"/><path class="ln hv" d="M10 70h100"/>
+{%- when "data" %}
+  {%- for r in (0..2) %}{% for c in (0..5) %}<rect class="bx{% assign n = c | plus: r %}{% if n == 3 %} m1 fl{% elsif n == 6 %} m2 fl{% endif %}" x="{{ c | times: 18 | plus: 8 }}" y="{{ r | times: 22 | plus: 8 }}" width="13" height="13" rx="3"/>{% endfor %}{% endfor %}
+{%- when "lock" %}
+  <rect class="bx" x="72" y="34" width="38" height="32" rx="6"/><path class="m4 ln" d="M80 34v-8a11 11 0 0 1 22 0v8"/><circle class="fl" cx="91" cy="50" r="5"/><circle class="m1 fl" cx="14" cy="50" r="6"/><circle class="m2 fl" cx="34" cy="50" r="6"/><circle class="m3 fl" cx="54" cy="50" r="6"/>
+{%- when "shield" %}
+  <path class="bx" d="M60 6l34 11v22c0 20-14 30-34 36-20-6-34-16-34-36V17z"/><path class="m1 ln hv draw" d="M44 39l12 12 22-24"/>
+{%- when "timer" %}
+  <circle class="bx" cx="78" cy="40" r="32"/><path class="m1 ln hv hand" d="M78 40V18"/><path class="ln" d="M78 40h15"/><path class="m2 ln" d="M14 28h26"/><path class="m3 ln" d="M6 40h34"/><path class="m4 ln" d="M20 52h20"/>
+{%- when "store" %}
+  <rect class="bx" x="6" y="12" width="30" height="20" rx="5"/><rect class="bx" x="6" y="48" width="30" height="20" rx="5"/><path class="ln" d="M36 22l34 14M36 58l34-14"/><path class="bx" d="M74 22c0-10 40-10 40 0v36c0 10-40 10-40 0z"/><path class="ln" d="M74 22c0 10 40 10 40 0"/><circle class="m1 fl" cx="36" cy="22" r="4"/><circle class="m3 fl" cx="36" cy="58" r="4"/>
+{%- when "bell" %}
+  <g class="m1 swing"><path class="bx" d="M42 56V38a22 22 0 0 1 44 0v18l8 8H34z"/><path class="ln hv" d="M56 72a8 8 0 0 0 16 0"/></g><path class="m2 ln" d="M20 30a26 26 0 0 1 8-14"/><path class="m3 ln" d="M108 30a26 26 0 0 0-8-14"/>
+{%- when "key" %}
+  <g class="m1 spin"><path class="ln hv" d="M46 26a22 22 0 0 1 36 4M82 54a22 22 0 0 1-36-4"/><path class="ln" d="M84 18v13H71M44 62V49h13"/></g><circle class="fl" cx="64" cy="40" r="6"/>
+{%- when "doc" %}
+  <path class="bx" d="M36 6h34l16 16v52H36z"/><path class="ln" d="M70 6v16h16"/><path class="m1 ln" d="M46 34h30"/><path class="m2 ln" d="M46 46h30"/><path class="m3 ln" d="M46 58h20"/>
+{%- when "chat" %}
+  <rect class="m1 bx" x="8" y="10" width="68" height="22" rx="11"/><rect class="m2 bx" x="44" y="38" width="68" height="22" rx="11"/><path class="ln" d="M22 21h40M58 49h40"/><circle class="m3 fl" cx="22" cy="68" r="4"/><circle class="m4 fl" cx="36" cy="68" r="4"/>
+{%- when "toggle" %}
+  <rect class="bx" x="28" y="10" width="64" height="26" rx="13"/><circle class="m1 fl knob" cx="42" cy="23" r="9"/><rect class="bx" x="28" y="46" width="64" height="26" rx="13"/><circle class="m3 fl knob" cx="78" cy="59" r="9"/>
+{%- when "queue" %}
+  <circle class="m1 fl" cx="16" cy="40" r="8"/><circle class="m2 fl" cx="40" cy="40" r="8"/><path class="ln" d="M54 40h16M64 34l6 6-6 6"/><rect class="bx" x="76" y="20" width="38" height="40" rx="8"/><circle class="m3 fl" cx="88" cy="40" r="6"/><circle class="m4 fl" cx="103" cy="40" r="6"/>
+{%- else %}
+  <path class="bx" d="M36 6h48v68H36z"/>
+{%- endcase %}
+</svg>
