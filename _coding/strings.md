@@ -9,13 +9,16 @@ problems:
   - { id: 1152, name: "단어의 개수", tier: "Bronze II" }
   - { id: 2675, name: "문자열 반복", tier: "Bronze II" }
   - { id: 10809, name: "알파벳 찾기", tier: "Bronze II" }
+  - { id: 9086, name: "문자열", tier: "Bronze V" }
+  - { id: 2744, name: "대소문자 바꾸기", tier: "Bronze V" }
+  - { id: 2743, name: "단어 길이 재기", tier: "Bronze V" }
 ---
 
 [← 코딩테스트 전체 목록](/coding-test/)
 
-다루는 내용: 문자와 아스키 코드의 관계, 단어 나누기, 문자 반복. 문제 6개를 정리했습니다.
+다루는 내용: 문자와 아스키 코드의 관계, 단어 나누기, 문자 반복. 문제 9개를 정리했습니다.
 
-[27866 문자와 문자열](#boj-27866) · [11654 아스키 코드](#boj-11654) · [11720 숫자의 합](#boj-11720) · [1152 단어의 개수](#boj-1152) · [2675 문자열 반복](#boj-2675) · [10809 알파벳 찾기](#boj-10809)
+[27866 문자와 문자열](#boj-27866) · [11654 아스키 코드](#boj-11654) · [11720 숫자의 합](#boj-11720) · [1152 단어의 개수](#boj-1152) · [2675 문자열 반복](#boj-2675) · [10809 알파벳 찾기](#boj-10809) · [9086 문자열](#boj-9086) · [2744 대소문자 바꾸기](#boj-2744) · [2743 단어 길이 재기](#boj-2743)
 
 ## 27866 문자와 문자열 {#boj-27866}
 
@@ -279,3 +282,135 @@ public class Main {
 - 참고: `StringTokenizer`를 `import`했지만 이 코드에서는 쓰지 않습니다.
 
 **시간 복잡도** 단어 길이를 L이라 하면 O(L)입니다. 26칸을 채우고 출력하는 작업은 상수 시간입니다.
+
+## 9086 문자열 {#boj-9086}
+
+<span class="pf-tier">Bronze V</span> · [백준 9086번 문제 보기](https://www.acmicpc.net/problem/9086) · Java 11
+
+**문제** 테스트 케이스마다 대문자로 된 문자열이 하나씩 주어집니다. 각 문자열의 첫 글자와 마지막 글자를 이어서 출력합니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>2
+HELLO
+Q</pre></div>
+<div><p>출력 예시</p><pre>HO
+QQ</pre></div>
+</div>
+
+**풀이** `charAt`으로 0번 글자와 `길이 - 1`번 글자를 꺼내 붙입니다. 글자가 하나뿐이면 같은 글자가 두 번 나옵니다.
+
+```java
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.StringTokenizer;
+
+public class Main {
+
+	public static void main(String[] args) throws IOException{
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        int t = Integer.parseInt(br.readLine().trim());
+
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < t; i++) {
+            String str = br.readLine().trim();
+            sb.append(str.charAt(0))
+              .append(str.charAt(str.length() - 1))
+              .append('\n');
+        }
+
+        System.out.print(sb);
+	}
+}
+```
+
+**코드 설명**
+
+- 문자열의 인덱스는 0부터라 마지막 글자는 `str.length() - 1`번입니다.
+- `append`를 이어 호출해 첫 글자, 마지막 글자, 줄바꿈을 차례로 붙입니다.
+- 결과를 `StringBuilder`에 모아 마지막에 한 번 출력합니다.
+
+**시간 복잡도** 테스트 케이스 수를 T, 문자열 길이를 L이라 하면 O(T·L)입니다(줄을 읽고 `trim`하는 비용).
+
+## 2744 대소문자 바꾸기 {#boj-2744}
+
+<span class="pf-tier">Bronze V</span> · [백준 2744번 문제 보기](https://www.acmicpc.net/problem/2744) · Java 11
+
+**문제** 영어 대문자와 소문자로 된 단어를 받아, 대문자는 소문자로, 소문자는 대문자로 바꿔 출력합니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>jAvAcOdE</pre></div>
+<div><p>출력 예시</p><pre>JaVaCoDe</pre></div>
+</div>
+
+**풀이** 글자를 하나씩 보며 대문자인지 확인하고 반대쪽으로 바꿔 `StringBuilder`에 붙입니다.
+
+```java
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.StringTokenizer;
+
+public class Main {
+
+	public static void main(String[] args) throws IOException{
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        String str = br.readLine();
+        StringBuilder sb = new StringBuilder(str.length());
+
+        for (int i = 0; i < str.length(); i++) {
+            char c = str.charAt(i);
+            if (Character.isUpperCase(c)) {
+                sb.append(Character.toLowerCase(c));
+            } else {
+                sb.append(Character.toUpperCase(c));
+            }
+        }
+
+        System.out.println(sb.toString());
+	}
+}
+```
+
+**코드 설명**
+
+- `Character.isUpperCase`로 대문자인지 판별합니다.
+- `Character.toLowerCase`와 `Character.toUpperCase`로 바꿔, 아스키 값의 차이를 직접 계산하지 않습니다.
+- `new StringBuilder(str.length())`로 처음부터 단어 길이만큼 공간을 잡습니다.
+
+**시간 복잡도** 단어 길이를 L이라 하면 O(L)입니다.
+
+## 2743 단어 길이 재기 {#boj-2743}
+
+<span class="pf-tier">Bronze V</span> · [백준 2743번 문제 보기](https://www.acmicpc.net/problem/2743) · Java 11
+
+**문제** 영어 단어 하나를 받아 글자 수를 출력합니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>portfolio</pre></div>
+<div><p>출력 예시</p><pre>9</pre></div>
+</div>
+
+**풀이** 한 줄을 읽어 `length()`를 출력합니다.
+
+```java
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.StringTokenizer;
+
+public class Main {
+
+	public static void main(String[] args) throws IOException{
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		
+		System.out.print(br.readLine().length());
+	}
+}
+```
+
+**코드 설명**
+
+- `readLine()`이 돌려주는 문자열에는 줄바꿈 문자가 없어 `length()`가 곧 글자 수입니다.
+
+**시간 복잡도** `length()`는 O(1)이고, 줄을 읽는 데 단어 길이만큼 걸립니다.
