@@ -9,13 +9,14 @@ problems:
   - { id: 2884, name: "알람 시계", tier: "Bronze III" }
   - { id: 2525, name: "오븐 시계", tier: "Bronze III" }
   - { id: 2480, name: "주사위 세개", tier: "Bronze IV" }
+  - { id: 2754, name: "학점계산", tier: "Bronze III" }
 ---
 
 [← 코딩테스트 전체 목록](/coding-test/)
 
-다루는 내용: 범위 비교, 여러 조건을 묶는 순서, 시간 계산에서의 자리 내림. 문제 6개를 정리했습니다.
+다루는 내용: 범위 비교, 여러 조건을 묶는 순서, 시간 계산에서의 자리 내림. 문제 7개를 정리했습니다.
 
-[9498 시험 성적](#boj-9498) · [2753 윤년](#boj-2753) · [14681 사분면 고르기](#boj-14681) · [2884 알람 시계](#boj-2884) · [2525 오븐 시계](#boj-2525) · [2480 주사위 세개](#boj-2480)
+[9498 시험 성적](#boj-9498) · [2753 윤년](#boj-2753) · [14681 사분면 고르기](#boj-14681) · [2884 알람 시계](#boj-2884) · [2525 오븐 시계](#boj-2525) · [2480 주사위 세개](#boj-2480) · [2754 학점계산](#boj-2754)
 
 ## 9498 시험 성적 {#boj-9498}
 
@@ -298,3 +299,57 @@ public class Main {
 - 모두 다르면 `Math.max`를 두 번 겹쳐 셋 중 최댓값을 구합니다.
 
 **시간 복잡도** O(1)입니다.
+
+## 2754 학점계산 {#boj-2754}
+
+<span class="pf-tier">Bronze III</span> · [백준 2754번 문제 보기](https://www.acmicpc.net/problem/2754) · Java 11
+
+**문제** `A+`, `B0`, `F` 같은 학점 문자를 받아 4.3 만점 평점으로 바꿔 출력합니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>B0</pre></div>
+<div><p>출력 예시</p><pre>3.0</pre></div>
+</div>
+
+**풀이** 학점과 평점이 하나씩 짝지어지므로 `switch`로 문자열을 비교해 값을 고릅니다.
+
+```java
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+public class Main {
+
+	public static void main(String[] args) throws IOException{
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        String grade = br.readLine().trim();
+
+        double score = 0.0;
+        switch (grade) {
+            case "A+": score = 4.3; break;
+            case "A0": score = 4.0; break;
+            case "A-": score = 3.7; break;
+            case "B+": score = 3.3; break;
+            case "B0": score = 3.0; break;
+            case "B-": score = 2.7; break;
+            case "C+": score = 2.3; break;
+            case "C0": score = 2.0; break;
+            case "C-": score = 1.7; break;
+            case "D+": score = 1.3; break;
+            case "D0": score = 1.0; break;
+            case "D-": score = 0.7; break;
+            case "F":  score = 0.0; break;
+        }
+
+        System.out.println(score);
+	}
+}
+```
+
+**코드 설명**
+
+- `switch`는 `String` 값도 비교할 수 있어, 학점 13가지를 `case`로 나열합니다.
+- 각 `case` 끝의 `break`가 없으면 아래 `case`까지 이어서 실행됩니다.
+- `score`가 `double`이라 `println`이 `3.0`, `0.0`처럼 소수점 한 자리를 붙여 출력합니다.
+
+**시간 복잡도** 비교 대상이 13가지로 정해져 있어 O(1)입니다.

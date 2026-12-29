@@ -7,13 +7,14 @@ problems:
   - { id: 5338, name: "마이크로소프트 로고", tier: "Bronze V" }
   - { id: 25083, name: "새싹", tier: "Bronze V" }
   - { id: 31403, name: "A + B - C", tier: "Bronze IV" }
+  - { id: 15964, name: "이상한 기호", tier: "Bronze V" }
 ---
 
 [← 코딩테스트 전체 목록](/coding-test/)
 
-다루는 내용: 출력에서 특수문자를 다루는 법, 같은 입력을 수와 문자열로 다르게 계산하는 법. 문제 4개를 정리했습니다.
+다루는 내용: 출력에서 특수문자를 다루는 법, 같은 입력을 수와 문자열로 다르게 계산하는 법. 문제 5개를 정리했습니다.
 
-[2420 사파리월드](#boj-2420) · [5338 마이크로소프트 로고](#boj-5338) · [25083 새싹](#boj-25083) · [31403 A + B - C](#boj-31403)
+[2420 사파리월드](#boj-2420) · [5338 마이크로소프트 로고](#boj-5338) · [25083 새싹](#boj-25083) · [31403 A + B - C](#boj-31403) · [15964 이상한 기호](#boj-15964)
 
 ## 2420 사파리월드 {#boj-2420}
 
@@ -179,3 +180,46 @@ public class Main {
 - A와 B는 각각 1,000 이하라 이어 붙여도 최대 8자리여서 `int` 범위를 넘지 않습니다.
 
 **시간 복잡도** 입력 세 개만 처리하므로 O(1)입니다.
+
+## 15964 이상한 기호 {#boj-15964}
+
+<span class="pf-tier">Bronze V</span> · [백준 15964번 문제 보기](https://www.acmicpc.net/problem/15964) · Java 11 · 2026.12.28 해결
+
+**문제** 두 정수 A와 B를 받아, 새로 정한 연산 `(A + B) × (A − B)`의 값을 출력합니다. A와 B는 1부터 100,000까지입니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>100000 1</pre></div>
+<div><p>출력 예시</p><pre>9999999999</pre></div>
+</div>
+
+**풀이** 결과가 최대 약 100억 단위라 `int`(약 21억까지)를 넘습니다. 두 값을 처음부터 `long`으로 읽고 식을 그대로 계산합니다.
+
+```java
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.StringTokenizer;
+
+public class Main {
+
+	public static void main(String[] args) throws IOException{
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        
+		StringTokenizer st = new StringTokenizer(br.readLine());
+		
+		long a = Long.parseLong(st.nextToken());
+		long b = Long.parseLong(st.nextToken());
+		
+		long result = (a+b) * (a-b);
+		
+		System.out.print(result);
+	}
+}
+```
+
+**코드 설명**
+
+- `Long.parseLong`으로 읽어 덧셈, 뺄셈, 곱셈이 모두 `long` 범위에서 계산됩니다.
+- A가 B보다 작으면 `a-b`가 음수가 되고, 결과도 음수로 그대로 출력됩니다.
+
+**시간 복잡도** 입력 두 개만 처리하므로 O(1)입니다.

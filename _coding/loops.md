@@ -12,13 +12,16 @@ problems:
   - { id: 25314, name: "코딩은 체육과목 입니다", tier: "Bronze V" }
   - { id: 25304, name: "영수증", tier: "Bronze IV" }
   - { id: 2439, name: "별 찍기 - 2", tier: "Bronze IV" }
+  - { id: 11718, name: "그대로 출력하기", tier: "Bronze III" }
+  - { id: 15552, name: "빠른 A+B", tier: "Bronze IV" }
+  - { id: 10872, name: "팩토리얼", tier: "Bronze III" }
 ---
 
 [← 코딩테스트 전체 목록](/coding-test/)
 
-다루는 내용: 반복 횟수가 정해진 경우와 입력이 끝날 때까지 도는 경우, 출력 모아 두기. 문제 9개를 정리했습니다.
+다루는 내용: 반복 횟수가 정해진 경우와 입력이 끝날 때까지 도는 경우, 출력 모아 두기. 문제 12개를 정리했습니다.
 
-[2739 구구단](#boj-2739) · [10950 A+B - 3](#boj-10950) · [2741 N 찍기](#boj-2741) · [2438 별 찍기 - 1](#boj-2438) · [10951 A+B - 4](#boj-10951) · [10952 A+B - 5](#boj-10952) · [25314 코딩은 체육과목 입니다](#boj-25314) · [25304 영수증](#boj-25304) · [2439 별 찍기 - 2](#boj-2439)
+[2739 구구단](#boj-2739) · [10950 A+B - 3](#boj-10950) · [2741 N 찍기](#boj-2741) · [2438 별 찍기 - 1](#boj-2438) · [10951 A+B - 4](#boj-10951) · [10952 A+B - 5](#boj-10952) · [25314 코딩은 체육과목 입니다](#boj-25314) · [25304 영수증](#boj-25304) · [2439 별 찍기 - 2](#boj-2439) · [11718 그대로 출력하기](#boj-11718) · [15552 빠른 A+B](#boj-15552) · [10872 팩토리얼](#boj-10872)
 
 ## 2739 구구단 {#boj-2739}
 
@@ -431,3 +434,137 @@ public class Main {
 **시간 복잡도** 만드는 문자가 줄마다 N개라 O(N²)입니다.
 
 **틀렸던 기록** 두 번 실패했습니다. 첫 번째는 `import` 문을 빠뜨려 **컴파일 에러**가 났습니다. 두 번째는 공백을 `" ".repeat(n-1)`로 써서 모든 줄의 공백이 같아져 **출력 형식 오류**가 났습니다. 줄마다 줄어들어야 하므로 `n - i`가 맞습니다.
+
+## 11718 그대로 출력하기 {#boj-11718}
+
+<span class="pf-tier">Bronze III</span> · [백준 11718번 문제 보기](https://www.acmicpc.net/problem/11718) · Java 11
+
+**문제** 여러 줄의 입력을 받은 그대로 출력합니다. 줄 수는 알려 주지 않으며 최대 100줄, 한 줄은 100글자를 넘지 않습니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>Read until EOF
+Java 11
+zz</pre></div>
+<div><p>출력 예시</p><pre>Read until EOF
+Java 11
+zz</pre></div>
+</div>
+
+**풀이** 몇 줄인지 모르므로 `readLine()`이 `null`을 돌려줄 때까지 읽으면서 바로 출력합니다.
+
+```java
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+public class Main {
+
+	public static void main(String[] args) throws IOException{
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        String line;
+        
+        while((line = br.readLine()) != null) {
+        	System.out.println(line);
+        }
+	}
+}
+```
+
+**코드 설명**
+
+- `while ((line = br.readLine()) != null)`은 읽은 줄을 `line`에 담고 끝인지 함께 검사합니다.
+- `readLine()`은 줄바꿈 문자를 뺀 내용을 돌려주므로 `println`으로 줄바꿈을 다시 붙입니다.
+
+**시간 복잡도** 입력 전체 글자 수에 비례합니다.
+
+## 15552 빠른 A+B {#boj-15552}
+
+<span class="pf-tier">Bronze IV</span> · [백준 15552번 문제 보기](https://www.acmicpc.net/problem/15552) · Java 11
+
+**문제** 테스트 케이스 개수 T(최대 100만)를 받고, 이어지는 T줄마다 두 정수의 합을 한 줄씩 출력합니다. 두 수는 1부터 1,000까지입니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>3
+2 3
+1000 999
+7 8</pre></div>
+<div><p>출력 예시</p><pre>5
+1999
+15</pre></div>
+</div>
+
+**풀이** 줄이 최대 100만 개라 한 줄씩 `Scanner`로 읽고 `println`으로 찍으면 느립니다. `BufferedReader`로 읽고, 결과는 `StringBuilder`에 모았다가 한 번에 출력합니다.
+
+```java
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.StringTokenizer;
+
+public class Main {
+
+	public static void main(String[] args) throws IOException{
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		
+		int count = Integer.parseInt(br.readLine());
+		
+		StringBuilder sb = new StringBuilder();
+		
+		for (int k = 0; k < count; k++) {
+		    StringTokenizer st = new StringTokenizer(br.readLine());
+		    sb.append(Integer.parseInt(st.nextToken()) + Integer.parseInt(st.nextToken())).append('\n');
+		}
+		System.out.println(sb);
+	}
+}
+```
+
+**코드 설명**
+
+- `BufferedReader`는 입력을 덩어리로 미리 읽어 두어 한 줄씩 읽는 비용이 작습니다.
+- 줄마다 `StringTokenizer`로 두 수를 나눠 더하고, 합과 줄바꿈을 `StringBuilder`에 붙입니다.
+- 출력 호출은 반복이 끝난 뒤 한 번뿐입니다.
+
+**시간 복잡도** 테스트 케이스 수를 T라 하면 O(T)입니다.
+
+## 10872 팩토리얼 {#boj-10872}
+
+<span class="pf-tier">Bronze III</span> · [백준 10872번 문제 보기](https://www.acmicpc.net/problem/10872) · Java 11
+
+**문제** 0 이상 12 이하의 정수 N을 받아 N!(1부터 N까지의 곱)을 출력합니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>6</pre></div>
+<div><p>출력 예시</p><pre>720</pre></div>
+</div>
+
+**풀이** 1에서 시작해 1부터 N까지 차례로 곱합니다.
+
+```java
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+public class Main {
+
+	public static void main(String[] args) throws IOException{
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		
+		int n = Integer.parseInt(br.readLine());
+		
+		int fac = 1;
+		
+		for(int i=1; i<=n; i++) {
+			fac *= i;
+		}
+		System.out.print(fac);
+	}
+}
+```
+
+**코드 설명**
+
+- `fac`의 처음 값이 1이라, N이 0이면 반복문을 한 번도 돌지 않고 1이 출력됩니다.
+- 12!은 479,001,600으로 `int` 범위 안입니다. 13!부터는 `int`를 넘지만 N은 12까지입니다.
+
+**시간 복잡도** N번 곱하므로 O(N)입니다.
