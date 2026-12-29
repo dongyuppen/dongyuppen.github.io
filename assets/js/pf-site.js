@@ -43,6 +43,28 @@
     if (search) search.addEventListener("input", apply);
   });
 
+  /* 이미지 확대: [data-zoom] 버튼 안의 이미지를 화면 위에 크게 띄운다. 아무 곳이나 누르거나 Esc 로 닫는다. */
+  var box;
+  document.querySelectorAll("[data-zoom]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var source = button.querySelector("img");
+      if (!box) {
+        box = document.createElement("dialog");
+        box.className = "s-lightbox";
+        box.innerHTML = '<button type="button" aria-label="닫기">×</button><img alt="">';
+        box.addEventListener("click", function () { box.close(); });
+        document.body.appendChild(box);
+      }
+      var big = box.querySelector("img");
+      big.src = source.getAttribute("src");
+      big.alt = source.alt;
+      big.width = source.getAttribute("width");
+      big.height = source.getAttribute("height");
+      box.setAttribute("aria-label", source.alt);
+      box.showModal();
+    });
+  });
+
   /* 상세 페이지: 문제 하나씩 보기 (탭) */
   document.querySelectorAll("[data-tabs]").forEach(function (root) {
     var tabs = Array.prototype.slice.call(root.querySelectorAll("[role=tab]"));

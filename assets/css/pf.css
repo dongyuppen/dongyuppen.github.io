@@ -219,8 +219,21 @@ body.s {
 .s-detail-facts dd { font-weight: 700; font-size: 15px; }
 .s main .s-gallery { margin-top: 36px; background: var(--mist); border-radius: 20px; padding: 32px 24px 18px; }
 .s-gallery > div { display: flex; justify-content: center; gap: 20px; align-items: flex-start; }
-.s-gallery a { width: min(30%, 250px); }
-.s-gallery.is-square a { width: min(32%, 320px); }
+.s-gallery button { width: min(30%, 250px); padding: 0; border: 0; background: none; cursor: zoom-in; }
+.s-gallery.is-square button { width: min(32%, 320px); }
+/* 이미지 확대: 페이지를 벗어나지 않고 화면 위에 띄운다 */
+.s dialog.s-lightbox {
+  width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  background: rgba(8, 12, 24, 0.9); cursor: zoom-out;
+}
+.s dialog.s-lightbox[open] { display: flex; align-items: center; justify-content: center; }
+.s-lightbox::backdrop { background: transparent; }
+.s-lightbox img { max-width: 94vw; max-height: 90vh; max-height: 90dvh; width: auto; height: auto; border-radius: 12px; }
+.s-lightbox button {
+  position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0;
+  background: rgba(255, 255, 255, 0.16); color: #fff; font: inherit; font-size: 26px; line-height: 1; cursor: pointer;
+}
+html:has(dialog.s-lightbox[open]) { overflow: hidden; }
 .s-gallery img { width: 100%; border-radius: 16px; box-shadow: 0 16px 36px -22px rgba(10, 20, 50, 0.5); }
 .s-gallery figcaption { text-align: center; font-size: 13px; color: var(--slate); margin-top: 16px; }
 
