@@ -3,6 +3,7 @@ title: 조건문
 order: 2
 description: 범위 비교, 여러 조건을 묶는 순서, 시간 계산에서의 자리 내림
 problems:
+  - { id: 1330, name: "두 수 비교하기", tier: "Bronze V" }
   - { id: 9498, name: "시험 성적", tier: "Bronze V" }
   - { id: 2753, name: "윤년", tier: "Bronze V" }
   - { id: 14681, name: "사분면 고르기", tier: "Bronze V" }
@@ -14,9 +15,59 @@ problems:
 
 [← 코딩테스트 전체 목록](/coding-test/)
 
-다루는 내용: 범위 비교, 여러 조건을 묶는 순서, 시간 계산에서의 자리 내림. 문제 7개를 정리했습니다.
+다루는 내용: 범위 비교, 여러 조건을 묶는 순서, 시간 계산에서의 자리 내림. 문제 8개를 정리했습니다.
 
-[9498 시험 성적](#boj-9498) · [2753 윤년](#boj-2753) · [14681 사분면 고르기](#boj-14681) · [2884 알람 시계](#boj-2884) · [2525 오븐 시계](#boj-2525) · [2480 주사위 세개](#boj-2480) · [2754 학점계산](#boj-2754)
+[1330 두 수 비교하기](#boj-1330) · [9498 시험 성적](#boj-9498) · [2753 윤년](#boj-2753) · [14681 사분면 고르기](#boj-14681) · [2884 알람 시계](#boj-2884) · [2525 오븐 시계](#boj-2525) · [2480 주사위 세개](#boj-2480) · [2754 학점계산](#boj-2754)
+
+## 1330 두 수 비교하기 {#boj-1330}
+
+<span class="pf-tier">Bronze V</span> · [백준 1330번 문제 보기](https://www.acmicpc.net/problem/1330) · C# · 2020.12.10 해결
+
+**문제** 두 정수 A, B를 비교해 A가 크면 `>`, 작으면 `<`, 같으면 `==`를 출력합니다.
+
+<div class="pf-io">
+<div><p>입력 예시</p><pre>12 30</pre></div>
+<div><p>출력 예시</p><pre>&lt;</pre></div>
+</div>
+
+**풀이** 크다, 작다, 그 외의 순서로 나눠 판단합니다.
+
+```csharp
+using System;
+
+namespace BaekJoonAlgoTest
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string s = Console.ReadLine();
+            string[] ss = s.Split();
+
+            int a = int.Parse(ss[0]);
+            int b = int.Parse(ss[1]);
+
+            if (a>b)
+            {
+                Console.WriteLine(">");
+            }
+            else if (a<b)
+            {
+                Console.WriteLine("<");
+            }
+            else
+                Console.WriteLine("==");
+        }
+    }
+}
+```
+
+**코드 설명**
+
+- `if`와 `else if`를 통과하지 못하면 두 수가 같은 경우이므로 `else`에서 `==`를 출력합니다.
+- `Console.ReadLine()`으로 한 줄을 읽고 `Split()`으로 공백을 기준으로 나눈 뒤 `int.Parse`로 정수로 바꿉니다.
+
+**시간 복잡도** 입력 크기가 고정이라 O(1)입니다.
 
 ## 9498 시험 성적 {#boj-9498}
 
